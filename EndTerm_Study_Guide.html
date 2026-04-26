@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>End Term Study Guide – Railway & Airport Engineering</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2230;
+    --border: #2a3444;
+    --accent: #f0a500;
+    --accent2: #e05c5c;
+    --accent3: #4fc3f7;
+    --accent4: #69db7c;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --heading: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 40%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(240,165,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(240,165,0,0.1);
+    border: 1px solid rgba(240,165,0,0.3);
+    border-radius: 4px;
+    padding: 4px 14px;
+    margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 900;
+    color: var(--heading);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ─── LAYOUT ─── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* ─── TOC ─── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 40px auto;
+    max-width: 1100px;
+  }
+  .toc h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .toc-grid a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13.5px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .toc-grid a:hover {
+    background: rgba(240,165,0,0.08);
+    border-color: rgba(240,165,0,0.3);
+    color: var(--accent);
+  }
+  .toc-num { color: var(--muted); margin-right: 6px; }
+
+  /* ─── SECTIONS ─── */
+  .part-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 56px 0 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+  }
+  .part-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .part-badge.rail { background: rgba(240,165,0,0.15); color: var(--accent); border: 1px solid rgba(240,165,0,0.3); }
+  .part-badge.airport { background: rgba(79,195,247,0.12); color: var(--accent3); border: 1px solid rgba(79,195,247,0.3); }
+  .part-badge.signal { background: rgba(224,92,92,0.12); color: var(--accent2); border: 1px solid rgba(224,92,92,0.3); }
+  .part-badge.misc { background: rgba(105,219,124,0.12); color: var(--accent4); border: 1px solid rgba(105,219,124,0.3); }
+
+  .part-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 30px);
+    color: var(--heading);
+    font-weight: 700;
+  }
+
+  /* ─── TOPIC CARD ─── */
+  .topic {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 28px;
+    overflow: hidden;
+    scroll-margin-top: 20px;
+  }
+  .topic-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--heading);
+    flex: 1;
+  }
+  .topic-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--border);
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .topic-body { padding: 24px 28px; }
+
+  /* ─── TYPOGRAPHY ─── */
+  h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--accent);
+    margin: 20px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--border);
+    letter-spacing: 0.5px;
+  }
+  p { margin-bottom: 12px; }
+  ul, ol { padding-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 5px; }
+
+  /* ─── COMPONENTS ─── */
+  .formula {
+    background: #0a0e14;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: #ffd580;
+    overflow-x: auto;
+  }
+
+  .info-box {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14.5px;
+  }
+  .info-box.tip { background: rgba(105,219,124,0.07); border: 1px solid rgba(105,219,124,0.25); }
+  .info-box.warn { background: rgba(224,92,92,0.07); border: 1px solid rgba(224,92,92,0.25); }
+  .info-box.note { background: rgba(240,165,0,0.07); border: 1px solid rgba(240,165,0,0.25); }
+  .info-box.blue { background: rgba(79,195,247,0.07); border: 1px solid rgba(79,195,247,0.25); }
+
+  .info-box strong { display: block; margin-bottom: 4px; font-size: 13px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .info-box.tip strong { color: var(--accent4); }
+  .info-box.warn strong { color: var(--accent2); }
+  .info-box.note strong { color: var(--accent); }
+  .info-box.blue strong { color: var(--accent3); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+  .tag.green { background: rgba(105,219,124,0.15); color: var(--accent4); }
+  .tag.red { background: rgba(224,92,92,0.15); color: var(--accent2); }
+  .tag.yellow { background: rgba(240,165,0,0.15); color: var(--accent); }
+  .tag.blue { background: rgba(79,195,247,0.15); color: var(--accent3); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+  .quick-facts {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0;
+  }
+  .qf {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    flex: 1;
+    min-width: 130px;
+  }
+  .qf .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 3px; }
+  .qf .val { color: var(--heading); font-weight: 600; font-size: 14px; }
+
+  .step {
+    display: flex; gap: 14px; margin-bottom: 12px; align-items: flex-start;
+  }
+  .step-num {
+    background: var(--accent);
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">End Term Preparation</div>
+  <h1>Railway &amp; Airport<br><span>Engineering</span> — Complete Guide</h1>
+  <p>Dr. Gaurav Sancheti · Manipal University Jaipur · Every topic from basics to advanced, with formulas, examples &amp; exam tips.</p>
+</div>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc container">
+  <h2>📋 Topics Covered</h2>
+  <div class="toc-grid">
+    <a href="#ir-intro"><span class="toc-num">01</span>Indian Railways Intro</a>
+    <a href="#gauge"><span class="toc-num">02</span>Gauge</a>
+    <a href="#rails"><span class="toc-num">03</span>Rails</a>
+    <a href="#rail-defects"><span class="toc-num">04</span>Rail Defects &amp; Failure</a>
+    <a href="#coning"><span class="toc-num">05</span>Coning &amp; Tilting</a>
+    <a href="#creep"><span class="toc-num">06</span>Creep of Rails</a>
+    <a href="#sleepers"><span class="toc-num">07</span>Sleepers</a>
+    <a href="#fastenings"><span class="toc-num">08</span>Fittings &amp; Fastenings</a>
+    <a href="#ballast"><span class="toc-num">09</span>Ballast</a>
+    <a href="#track-stresses"><span class="toc-num">10</span>Track Stresses</a>
+    <a href="#resistance"><span class="toc-num">11</span>Resistance to Traction</a>
+    <a href="#alignment"><span class="toc-num">12</span>Railway Alignment</a>
+    <a href="#geo-design"><span class="toc-num">13</span>Geometric Design</a>
+    <a href="#cant"><span class="toc-num">14</span>Cant &amp; Superelevation</a>
+    <a href="#points"><span class="toc-num">15</span>Points &amp; Crossings</a>
+    <a href="#track-layouts"><span class="toc-num">16</span>Track Layouts</a>
+    <a href="#signalling"><span class="toc-num">17</span>Signalling &amp; Interlocking</a>
+    <a href="#accidents"><span class="toc-num">18</span>Train Accidents</a>
+    <a href="#airport-intro"><span class="toc-num">19</span>Airport Planning</a>
+    <a href="#runway"><span class="toc-num">20</span>Runway Design</a>
+    <a href="#taxiway"><span class="toc-num">21</span>Taxiway Geometrics</a>
+    <a href="#visual-aids"><span class="toc-num">22</span>Visual Aids &amp; Lighting</a>
+    <a href="#ils"><span class="toc-num">23</span>ILS &amp; Air Traffic</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ════════════════════ PART 1: RAILWAY ════════════════════ -->
+<div class="part-header">
+  <span class="part-badge rail">Part 1</span>
+  <h2>Railway Engineering</h2>
+</div>
+
+<!-- 01 IR INTRO -->
+<div class="topic" id="ir-intro">
+  <div class="topic-header">
+    <h3>01 · Indian Railways — Introduction &amp; Organization</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>What is Indian Railways?</h4>
+    <p>Indian Railways (IR) is one of the largest railway networks in the world. It is a government-owned enterprise under the Ministry of Railways. The backbone of transport for passengers and freight across India.</p>
+
+    <h4>Key Organizations &amp; Bodies</h4>
+    <table>
+      <tr><th>Body</th><th>Full Form</th><th>Role</th></tr>
+      <tr><td>COFMOW</td><td>Central Organisation for Modernisation of Workshops</td><td>Training, procurement, design, maintenance of workshops (established 1979)</td></tr>
+      <tr><td>CRS</td><td>Commissioner of Railway Safety</td><td>Advises on safe railway construction &amp; operations; re-designated in 1961</td></tr>
+      <tr><td>RDSO</td><td>Research Designs &amp; Standards Organisation</td><td>Technical design &amp; standards body</td></tr>
+      <tr><td>IRCTC</td><td>Indian Railway Catering &amp; Tourism Corp</td><td>Catering, tourism, online ticketing</td></tr>
+      <tr><td>RVNL</td><td>Rail Vikas Nigam Ltd</td><td>Railway project development</td></tr>
+      <tr><td>RITES</td><td>Rail India Technical &amp; Economic Services</td><td>Consultancy &amp; export of railway technology</td></tr>
+      <tr><td>IRCON</td><td>Indian Railways Construction Company</td><td>Construction of railway projects</td></tr>
+      <tr><td>DFCCIL</td><td>Dedicated Freight Corridor Corp of India</td><td>Building dedicated freight corridors</td></tr>
+    </table>
+
+    <h4>Indian Railways Finance</h4>
+    <ul>
+      <li>Finances <strong>separated from General Finance in 1924</strong> (Acworth Committee recommendation)</li>
+      <li>IR pays dividends on capital provided by the Central Government</li>
+      <li>Dividend rates determined by Parliament committee</li>
+    </ul>
+
+    <h4>Classification of BG Routes (Broad Gauge)</h4>
+    <table>
+      <tr><th>Group</th><th>Max Speed</th><th>Key Routes</th></tr>
+      <tr><td>A</td><td>160 kmph</td><td>Delhi–Howrah, Delhi–Mumbai, Delhi–Chennai, Howrah–Mumbai</td></tr>
+      <tr><td>B</td><td>130 kmph</td><td>Important non-Group A routes</td></tr>
+      <tr><td>C</td><td>—</td><td>Suburban sections: Mumbai, Kolkata, Delhi</td></tr>
+      <tr><td>D</td><td>100 kmph</td><td>Other main lines</td></tr>
+      <tr><td>E</td><td>&lt;100 kmph</td><td>Branch lines</td></tr>
+    </table>
+
+    <h4>Advantages of Railways</h4>
+    <ul>
+      <li>Can carry large volumes of passengers &amp; freight over long distances</li>
+      <li>Steel wheels on steel rails → very low rolling resistance → energy efficient</li>
+      <li>More land-efficient than roads</li>
+      <li>Less pollution than road transport</li>
+      <li>Can use multiple energy sources (diesel, electric, etc.)</li>
+    </ul>
+
+    <h4>Challenges of Indian Railways</h4>
+    <ul>
+      <li>Large portion of assets are over-aged and need replacement</li>
+      <li>Technology lags 20–25 years behind advanced countries in some areas</li>
+      <li>Large number of unskilled labourers</li>
+      <li>Resource constraints</li>
+    </ul>
+
+    <h4>Social Service Obligation</h4>
+    <p>IR runs some branch lines and services purely in public interest (not commercial). The losses from these are called the <strong>Social Service Obligation</strong>. This includes: essential commodity transport at concessional rates, subsidized suburban services, uneconomic branch lines, relief material freight, etc.</p>
+
+    <div class="info-box note">
+      <strong>Exam Tip</strong>
+      Remember the year 1924 for separation of railway finances, 1905 for Railway Inspectorate establishment, and 1961 for re-designation as CRS.
+    </div>
+  </div>
+</div>
+
+<!-- 02 GAUGE -->
+<div class="topic" id="gauge">
+  <div class="topic-header">
+    <h3>02 · Gauge — Definition, Types &amp; Considerations</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>What is Gauge?</h4>
+    <p>Gauge is the <strong>minimum distance between the inner/running faces of the two rails</strong> measured at right angles to the track, at a point 13 mm below the top of the rail.</p>
+
+    <h4>Standard Gauges Used Worldwide</h4>
+    <table>
+      <tr><th>Gauge Name</th><th>Width (mm)</th><th>Countries</th></tr>
+      <tr><td>Standard Gauge</td><td>1435</td><td>UK, USA, Canada, Turkey, China</td></tr>
+      <tr><td>Broad Gauge (BG)</td><td>1676</td><td>India, Pakistan, Brazil, Sri Lanka, Argentina</td></tr>
+      <tr><td>Broad Gauge (Russia)</td><td>1524</td><td>Russia, Finland</td></tr>
+      <tr><td>Cape Gauge</td><td>1067</td><td>Africa, Japan, Australia, New Zealand</td></tr>
+      <tr><td>Metre Gauge (MG)</td><td>1000</td><td>India, France, Argentina, Switzerland</td></tr>
+      <tr><td>Narrow Gauge (NG)</td><td>762 or 610</td><td>Hilly and thin-population areas of India</td></tr>
+    </table>
+
+    <h4>Indian Railways Gauge Statistics</h4>
+    <div class="quick-facts">
+      <div class="qf"><span class="label">BG Route</span><span class="val">55,188 km</span></div>
+      <div class="qf"><span class="label">MG Route</span><span class="val">6,809 km</span></div>
+      <div class="qf"><span class="label">NG Route</span><span class="val">2,463 km</span></div>
+      <div class="qf"><span class="label">Total</span><span class="val">~64,460 km</span></div>
+    </div>
+
+    <h4>History of Gauge in India</h4>
+    <ul>
+      <li>East India Company proposed Standard Gauge (1435 mm)</li>
+      <li>W. Simms (Consulting Engineer) proposed Broad Gauge → adopted</li>
+      <li>1871: Metre Gauge introduced for cheaper railways in less dense areas</li>
+      <li>Narrow Gauge (762/610 mm) for thinly populated, hilly regions</li>
+    </ul>
+
+    <h4>Factors Governing Choice of Gauge</h4>
+    <div class="two-col">
+      <div>
+        <h4>Cost Considerations</h4>
+        <ul>
+          <li>Land acquisition, earthwork, rails, sleepers, ballast</li>
+          <li>Bridges, tunnels, station buildings</li>
+          <li>Rolling stock cost</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Traffic Considerations</h4>
+        <ul>
+          <li>Wider gauge → larger wagon → more traffic</li>
+          <li>Wider gauge → higher potential speed</li>
+          <li>Thumb rule: wheel diameter = 75% of gauge width</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h4>Physical Features</h4>
+        <ul>
+          <li>Steep slopes + sharp curves → Narrow gauge preferred</li>
+          <li>Very thinly populated areas → Narrow gauge</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Uniformity of Gauge</h4>
+        <ul>
+          <li>Uniform gauge → smooth, speedy, efficient system</li>
+          <li>Mixed gauges cause trans-shipment problems</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Disadvantages of Mixed Gauge (Multiple Gauges)</h4>
+    <ul>
+      <li>Inconvenience to passengers (need to change trains)</li>
+      <li>Difficulty in trans-shipment of goods</li>
+      <li>Insufficient/poor utilization of rolling stock</li>
+      <li>Hindrance to fast movement</li>
+      <li>Gauge conversion is difficult and expensive</li>
+    </ul>
+
+    <h4>Advantages of Uniform Gauge (Unigauge Policy)</h4>
+    <ul>
+      <li>No transport bottlenecks; no trans-shipment hazards</li>
+      <li>Provision of alternate routes; better turnaround</li>
+      <li>Improved track utilization; balanced economic growth</li>
+      <li>Better transport infrastructure; boosts investor confidence</li>
+    </ul>
+
+    <h4>Loading Gauge vs Construction Gauge</h4>
+    <table>
+      <tr><th>Concept</th><th>Definition</th><th>BG Values</th><th>MG Values</th></tr>
+      <tr><td><strong>Loading Gauge</strong></td><td>Max width &amp; height to which rolling stock can be built or loaded</td><td>H: 4140 mm, W: 3250 mm</td><td>H: 3455 mm, W: 2745 mm</td></tr>
+      <tr><td><strong>Construction Gauge</strong></td><td>Clearance given to loading gauge so vehicles move safely at prescribed speed</td><td colspan="2">Always larger than loading gauge</td></tr>
+    </table>
+
+    <div class="info-box note">
+      <strong>Exam Tip</strong>
+      Gauge = minimum distance between INNER faces of rails (running faces). The exact value for BG = 1676 mm. Standard Gauge = 1435 mm. These numbers appear frequently in exams.
+    </div>
+  </div>
+</div>
+
+<!-- 03 RAILS -->
+<div class="topic" id="rails">
+  <div class="topic-header">
+    <h3>03 · Rails — Types, Properties &amp; Design</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>What are Rails?</h4>
+    <p>Rails are the two parallel steel members of the railway track on which trains run. They are the most important component of the track structure.</p>
+
+    <h4>Functions of Rails</h4>
+    <ul>
+      <li>Provide an <strong>unchanging, continuous, and level surface</strong> for train movement</li>
+      <li>Very low friction between wheel and rail → smooth pathway</li>
+      <li>Serve as <strong>lateral guide</strong> to wheels</li>
+      <li>Transmit loads from trains to the formation level via sleepers and ballast</li>
+    </ul>
+
+    <h4>Types of Rails</h4>
+    <table>
+      <tr><th>Type</th><th>Section</th><th>Features</th><th>Status</th></tr>
+      <tr><td><strong>Double-headed (DH)</strong></td><td>Dumbbell/I-shape (equal head &amp; foot)</td><td>Both head &amp; foot identical — can be reversed when top head wears</td><td><span class="tag red">Obsolete</span></td></tr>
+      <tr><td><strong>Bull-headed (BH)</strong></td><td>Bigger head, smaller foot</td><td>Required chairs for fixing; more metal at top</td><td><span class="tag yellow">Used in UK</span></td></tr>
+      <tr><td><strong>Flat-footed (FF)</strong></td><td>Inverted T-shape</td><td>Wide flat foot → can be spiked directly to sleepers. Used by Indian Railways</td><td><span class="tag green">Standard</span></td></tr>
+    </table>
+
+    <h4>Requirements of an Ideal Rail Section</h4>
+    <ul>
+      <li>Most economical section consistent with strength, stiffness and durability</li>
+      <li><strong>CG of rail section should be very close to mid-height of the rail</strong></li>
+      <li>Head: adequate depth + sufficient width to resist wear</li>
+      <li>Web: adequate thickness to resist shear</li>
+      <li>Foot: wide enough for stability + sufficient thickness</li>
+      <li>Fishing angles must ensure proper load transmission without excessive stresses</li>
+    </ul>
+
+    <h4>Standard Rail Sections (Indian Railways)</h4>
+    <div class="quick-facts">
+      <div class="qf"><span class="label">Metric Units</span><span class="val">60 kg/m, 52 kg/m</span></div>
+      <div class="qf"><span class="label">British Units</span><span class="val">90R, 75R, 60R, 50R</span></div>
+      <div class="qf"><span class="label">R stands for</span><span class="val">Revised British Spec</span></div>
+    </div>
+
+    <h4>How Rails are Designated — Branding</h4>
+    <p>Rails are designated by their weight (kg/m). Example brand marking:</p>
+    <div class="formula">IRS – 52Kg – 880 – SAIL X 10 → OB
+↑        ↑      ↑     ↑       ↑    ↑
+Standard  Weight  Year  Maker  Month  End</div>
+
+    <h4>Permissible Axle Load Formula</h4>
+    <p>The maximum permissible axle load is calculated using:</p>
+    <div class="formula">Max. Axle Load = 560 × Weight of rail per yard (lbs) in lbs
+                 = 560 × Weight per metre (kg) in kg
+
+For 52 kg/m rail: Max Axle Load = 560 × 52 = 29,120 kg = 29.12 tonnes
+For 60 kg/m rail: Max Axle Load = 560 × 60 = 33,600 kg = 33.60 tonnes
+For 90R rail: Max Axle Load = 560 × 90 = 50,400 lbs = 22.86 tonnes</div>
+
+    <h4>Length of Rails</h4>
+    <ul>
+      <li>Longer rails = fewer joints = less cost &amp; smoother ride</li>
+      <li>However, length is restricted due to: transport difficulty, manufacturing difficulty, large expansion joints needed, heavy internal thermal stresses</li>
+      <li>IR has standardized: <strong>13 m for BG, 12 m for MG &amp; NG</strong></li>
+      <li>IR is planning to use 39 m rails; SAIL produces 65/78 m and planning 130 m</li>
+    </ul>
+
+    <h4>Rail Wear — Causes, Types &amp; Prevention</h4>
+    <div class="two-col">
+      <div>
+        <h4>Causes of Wear</h4>
+        <ul>
+          <li>Impact of moving vehicles</li>
+          <li>Force of acceleration/deceleration</li>
+          <li>Braking force application</li>
+          <li>Abrasion between wheels and rail</li>
+          <li>Weather (temperature, snow, rain)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Types of Wear</h4>
+        <ul>
+          <li><strong>Lateral (side) wear</strong> — mainly on curves</li>
+          <li><strong>Vertical (top) wear</strong> — due to traffic</li>
+          <li><strong>End (battering) wear</strong> — at rail joints</li>
+        </ul>
+      </div>
+    </div>
+    <h4>Wear is More Prominent At:</h4>
+    <ul>
+      <li>Sharp curves (centrifugal forces push wheel against rail)</li>
+      <li>Steep gradients (extra force applied)</li>
+      <li>Approaches to stations (acceleration/deceleration)</li>
+      <li>Tunnels and coastal areas (moisture)</li>
+    </ul>
+    <h4>Prevention of Rail Wear</h4>
+    <ul>
+      <li>Better track maintenance; proper alignment and correct gauge</li>
+      <li>Reduce number of joints; use heavier and higher UTS rails</li>
+      <li>Lubricate outer gauge face on curves</li>
+      <li>Provide check rails at sharp curves</li>
+      <li>Interchange inner and outer rails periodically</li>
+      <li>Track renewal when needed</li>
+    </ul>
+
+    <h4>Testing of Rails</h4>
+    <ul>
+      <li>Chemical analysis; Tensile test; Sulphur print; Hardness test</li>
+      <li>Falling weight test; Hydrogen content; Inclusion rating level</li>
+    </ul>
+
+    <div class="info-box note">
+      <strong>Exam Tip</strong>
+      The formula "Max Axle Load = 560 × Rail weight" is very important. Know the values for 52 kg and 60 kg rails. Also remember: lateral wear mostly occurs on curves.
+    </div>
+  </div>
+</div>
+
+<!-- 04 RAIL DEFECTS -->
+<div class="topic" id="rail-defects">
+  <div class="topic-header">
+    <h3>04 · Rail Defects, Failures &amp; USFD Detection</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Types of Rail Defects</h4>
+    <table>
+      <tr><th>Defect</th><th>Description</th><th>Cause</th></tr>
+      <tr><td><strong>Hogging</strong></td><td>Rail bends down at ends due to inadequate support</td><td>Poor maintenance at joints</td></tr>
+      <tr><td><strong>Scabbing</strong></td><td>Pieces of metal flake off from rail head surface</td><td>Fatigue under rolling contact</td></tr>
+      <tr><td><strong>Wheel Burns</strong></td><td>Flat burns on rail surface caused by skidding wheels</td><td>Sudden braking, wheel locking</td></tr>
+      <tr><td><strong>Shelling &amp; Black Spots</strong></td><td>Subsurface crack growing into transverse fracture</td><td>High contact stress, fatigue</td></tr>
+      <tr><td><strong>Corrugation</strong></td><td>Regular wave-like wear pattern → "Roaring Rails"</td><td>Metallurgy, train operations, atmospheric effects</td></tr>
+    </table>
+
+    <h4>Causes of Rail Failure</h4>
+    <ul>
+      <li>Inherent defects in the rail (manufacturing defects)</li>
+      <li>Defects due to fault of rolling stock</li>
+      <li>Excessive corrosion</li>
+      <li>Badly maintained joints</li>
+      <li>Defects in welds of joints</li>
+      <li>Improper maintenance of tracks</li>
+      <li>Derailments</li>
+    </ul>
+
+    <h4>Rail Failure Code System</h4>
+    <p>Failures are coded for statistical data processing:</p>
+    <p><strong>First Portion (3 letters):</strong></p>
+    <table>
+      <tr><th>Position</th><th>Code</th><th>Meaning</th></tr>
+      <tr><td>1st — Type of rail</td><td>O = Plain rail; X = Points &amp; crossings</td><td>Location category</td></tr>
+      <tr><td>2nd — Reason</td><td>F = Fractured; C = Cracked; D = Defective</td><td>Nature of withdrawal</td></tr>
+      <tr><td>3rd — Probable cause</td><td>S=Rolling stock; R=Inherent; C=Corrosion; J=Joint; M=Maintenance; W=Welding; D=Derailment; O=Others</td><td>Root cause</td></tr>
+    </table>
+    <p><strong>Second Portion (3-4 digits):</strong></p>
+    <ul>
+      <li>1st digit: Location on rail (1=within fish plate, 2=other portion)</li>
+      <li>2nd digit: Section of failure (0=unknown, 1=head, 2=head surface, 3=web, 4=foot)</li>
+      <li>3rd digit: Direction of crack (0–9 for transverse/vertical/diagonal)</li>
+    </ul>
+
+    <h4>Classification of Rail Defects by Severity</h4>
+    <table>
+      <tr><th>Code</th><th>Full Form</th><th>Action Required</th></tr>
+      <tr><td><strong>IMR</strong></td><td>Immediate Removal</td><td>Serious defect; immediately clamp fish plates; speed restricted to 30 kmph till replaced</td></tr>
+      <tr><td><strong>REM</strong></td><td>Removal</td><td>Early removal needed; marked with <span class="tag red">RED</span> paint</td></tr>
+      <tr><td><strong>OBS</strong></td><td>Observe</td><td>Not so serious; kept under observation; marked with <span class="tag yellow">YELLOW</span> paint</td></tr>
+    </table>
+
+    <h4>Flaw Detection — USFD</h4>
+    <p>A <strong>flaw</strong> is a rail defect that can ultimately lead to fracture. Flaws must be detected early. Methods:</p>
+    <ul>
+      <li><strong>Visual Inspection</strong> — Basic, catches surface defects only</li>
+      <li><strong>USFD (Ultrasonic Flaw Detection)</strong> — Modern equipment; detects internal/subsurface defects without damaging the rail</li>
+    </ul>
+
+    <div class="info-box tip">
+      <strong>Key Numbers to Remember</strong>
+      <ul>
+        <li>IMR defects → Speed restricted to <strong>30 kmph</strong></li>
+        <li>REM = Red paint, OBS = Yellow paint</li>
+        <li>Traffic density for testing: 8 GMT periodicity</li>
+        <li>Defect size allowed: &lt;12 mm in head, &lt;5 mm in web</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 05 CONING -->
+<div class="topic" id="coning">
+  <div class="topic-header">
+    <h3>05 · Coning of Wheels &amp; Tilting of Rails</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Coning of Wheels</h4>
+    <p>The tread of railway wheels is NOT flat — it is <strong>sloped (tapered) at 1 in 20</strong> like a cone. This is called coning.</p>
+    <p><strong>Why coning?</strong></p>
+    <ul>
+      <li>On a curve, the outer wheel must travel a longer distance than the inner wheel</li>
+      <li>Due to centrifugal force, the vehicle tends to move outward</li>
+      <li>When the vehicle shifts outward, the outer wheel's tread has a <strong>larger effective diameter</strong> (wider part of cone) and inner wheel has a smaller effective diameter</li>
+      <li>This automatically compensates for the difference in distance to be covered — vehicle negotiates curves smoothly</li>
+    </ul>
+
+    <div class="formula">For BG: Slip due to coning = 0.029 m per degree of curve</div>
+
+    <div class="info-box warn">
+      <strong>Disadvantage of Coning</strong>
+      Coning causes heavy wear and tear due to slipping action. The heavier the coning, the more the wear.
+    </div>
+
+    <h4>Tilting of Rails (Rail Cant)</h4>
+    <p>Eccentric loading from coned wheels causes heavy wear on rails AND lateral bending stresses. To counteract this, rails are <strong>tilted inward at 1:20</strong> (same as the wheel cone slope). This is called rail cant or rail inclination.</p>
+    <p><strong>Methods of tilting:</strong></p>
+    <ul>
+      <li><strong>Adzing the wooden sleeper</strong> — cutting a tapered surface into the sleeper at the rail seat</li>
+      <li><strong>Providing canted bearing plates</strong> — inserting a pre-canted steel plate between rail and sleeper</li>
+    </ul>
+
+    <div class="info-box note">
+      <strong>Key Fact</strong>
+      Both coning of wheels and tilting of rails use the same slope of 1 in 20. This ensures the wheel base sits flush on the rail, distributing load evenly and minimizing wear.
+    </div>
+  </div>
+</div>
+
+<!-- 06 CREEP -->
+<div class="topic" id="creep">
+  <div class="topic-header">
+    <h3>06 · Creep of Rails</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>What is Creep?</h4>
+    <p>Creep is the <strong>longitudinal movement (lengthwise sliding) of the rail with respect to the sleepers</strong>. The rail may move several centimetres in a month in some places but negligibly at others.</p>
+
+    <h4>Theories of Creep Development</h4>
+    <table>
+      <tr><th>Theory</th><th>Explanation</th></tr>
+      <tr><td><strong>Wave Motion Theory</strong></td><td>Moving wheel creates a wave of pressure in the rail ahead of it; this wave pushes rail forward in direction of train movement</td></tr>
+      <tr><td><strong>Percussion Theory</strong></td><td>Wheel striking the rail joint end causes a push on the rail in direction of travel</td></tr>
+      <tr><td><strong>Drag Theory</strong></td><td>Driving wheels exert backward thrust on rail; other wheels push rail in direction of locomotive movement → net longitudinal displacement</td></tr>
+    </table>
+
+    <h4>Causes of Creep</h4>
+    <ul>
+      <li>Ironing effect of wheels (wheel flattening/stretching the rail)</li>
+      <li>Starting and stopping (tractive/braking forces)</li>
+      <li>Temperature changes</li>
+      <li>Unbalanced traffic (more trains in one direction)</li>
+      <li>Poor maintenance: improper fixtures, badly maintained joints, limited ballast, improper expansion gaps, uneven sleeper spacing, lack of drainage, light weight rails</li>
+    </ul>
+
+    <h4>Effects of Creep</h4>
+    <ul>
+      <li>Sleepers go out of square</li>
+      <li>Expansion gaps get disturbed</li>
+      <li>Distortion of points and crossings</li>
+      <li>Difficulty in changing rails</li>
+      <li>Effect on interlocking</li>
+      <li>Possible buckling of track</li>
+    </ul>
+
+    <h4>Measurement of Creep</h4>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>Two creep posts (rail sections) are placed at <strong>1 km intervals</strong>; their tops are at the rail level</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>A mark is made on the bottom flange of the rail at installation</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>A fishing string is stretched between the two posts</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>Distance between the mark and the string = Amount of creep</div>
+    </div>
+
+    <h4>Permissible Limits of Creep</h4>
+    <div class="quick-facts">
+      <div class="qf"><span class="label">Max Creep Allowed</span><span class="val">150 mm (6 inches)</span></div>
+      <div class="qf"><span class="label">Measurement Frequency</span><span class="val">Every 3 months</span></div>
+      <div class="qf"><span class="label">Max Jammed Rails</span><span class="val">Not more than 6 consecutive</span></div>
+      <div class="qf"><span class="label">At Crossings</span><span class="val">NO creep permitted</span></div>
+    </div>
+
+    <h4>Creep-Prone Locations</h4>
+    <ul>
+      <li>Where steel sleeper meets wooden sleeper (different stiffness)</li>
+      <li>Dips in stretches with long gradients</li>
+      <li>Approaches to major girder bridges or stable structures</li>
+      <li>Approaches to level crossings</li>
+      <li>Steep gradients and sharp curves</li>
+    </ul>
+
+    <h4>Adjustment of Creep (Process)</h4>
+    <div class="step"><div class="step-num">1</div><div>Survey expansion gaps carefully; determine current rail joint positions</div></div>
+    <div class="step"><div class="step-num">2</div><div>Decide total creep to be adjusted and required expansion gap</div></div>
+    <div class="step"><div class="step-num">3</div><div>Loosen fish plates at one end; remove at other end; remove sleeper fittings</div></div>
+    <div class="step"><div class="step-num">4</div><div>Pull rails back using rope attached to a hook</div></div>
+    <div class="step"><div class="step-num">5</div><div>Rail joints must remain in central alignment throughout the process</div></div>
+  </div>
+</div>
+
+<!-- 07 SLEEPERS -->
+<div class="topic" id="sleepers">
+  <div class="topic-header">
+    <h3>07 · Sleepers (Ties) — Types, Design &amp; Properties</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>What are Sleepers?</h4>
+    <p>Sleepers (also called ties or cross-ties) are the <strong>transverse members placed below and supporting the rails</strong>. They are laid on ballast.</p>
+
+    <h4>Functions of Sleepers</h4>
+    <ul>
+      <li>Hold rails at correct gauge</li>
+      <li>Provide firm and even support to rails</li>
+      <li>Maintain alignment of the track</li>
+      <li>Transfer loads from rails to a wider area (ballast/formation)</li>
+      <li>Provide lateral and longitudinal stability to track</li>
+    </ul>
+
+    <h4>Requirements of Good Sleepers</h4>
+    <ul>
+      <li>Low material and maintenance cost; moderate weight</li>
+      <li>Sufficient bearing area; not damaged easily</li>
+      <li>Easy to remove and replace; allows track circuiting</li>
+      <li>Good ability to resist/damp vibrations; anti-theft features</li>
+    </ul>
+
+    <h4>Sleeper Density</h4>
+    <p>Sleeper density = number of sleepers per rail length, expressed as <strong>(M + x)</strong> where M = length of rail in metres, and x = factor depending on axle load, speed, rail type, sleeper type, ballast, and formation.</p>
+
+    <h4>Sleeper Usage in Indian Railways (Approx.)</h4>
+    <table>
+      <tr><th>Type</th><th>Usage %</th></tr>
+      <tr><td>Concrete (PRC/PSC)</td><td><strong>94.2%</strong></td></tr>
+      <tr><td>Cast Iron (CI)</td><td>4.0%</td></tr>
+      <tr><td>Steel</td><td>1.5%</td></tr>
+      <tr><td>Wooden</td><td>0.3%</td></tr>
+    </table>
+
+    <h4>A. Wooden Sleepers</h4>
+    <p>Most ideal in theory but use has been prohibited due to economic, technical and environmental reasons.</p>
+    <table>
+      <tr><th>Gauge</th><th>Size (cm)</th><th>Bearing Area (m²)</th></tr>
+      <tr><td>BG</td><td>275 × 25 × 13</td><td>0.465</td></tr>
+      <tr><td>MG</td><td>180 × 20 × 11.5</td><td>0.3098</td></tr>
+      <tr><td>NG</td><td>150 × 18 × 11.5</td><td>0.209</td></tr>
+    </table>
+
+    <h4>Creosoting Strength Index (CSI)</h4>
+    <p>CSI determines suitability of timber for sleepers. Combines strength and hardness:</p>
+    <div class="formula">CSI = (S + 10H) / 20
+Where: S = strength factor (at 12% moisture content)
+       H = hardness factor (at 12% moisture content)
+
+Minimum CSI:
+  Track Sleeper: 783
+  Crossing Sleeper: 1352
+  Bridge Sleeper: 1455</div>
+
+    <p><strong>Durable (U-type) woods:</strong> Teak, Sal, Nahor, Rosewood, Anjan — no treatment needed.</p>
+    <p><strong>Non-Durable (T-type) woods:</strong> Chir, Deodar, Kail, Gunjan, Jamun — need pressure treatment.</p>
+    <p><strong>Treatment processes:</strong> Full Cell (Bethell), Empty Cell (Ruefling / Lowry)</p>
+    <p><strong>Seasoning methods:</strong> Artificial (kiln), Boulton (boiling under vacuum), Air seasoning (one-and-nine, close crib, open crib methods)</p>
+
+    <div class="two-col">
+      <div class="info-box tip">
+        <strong>Advantages of Wooden Sleepers</strong>
+        <ul>
+          <li>Economical; easy manufacture; absorbs shocks</li>
+          <li>Good vibration damping; easy handling</li>
+          <li>Best for track-circuited sections</li>
+          <li>Can be used with/without ballast &amp; on bridges</li>
+        </ul>
+      </div>
+      <div class="info-box warn">
+        <strong>Limitations of Wooden Sleepers</strong>
+        <ul>
+          <li>Short life; susceptible to decay, vermin, fire</li>
+          <li>Difficult gauge maintenance</li>
+          <li>Negligible scrap value</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>B. Steel Trough Sleepers</h4>
+    <p>Developed by IR due to shortage of wood, especially used on girder bridges.</p>
+    <div class="two-col">
+      <div class="info-box tip">
+        <strong>Advantages</strong>
+        <ul><li>Long life; easy maintenance; free from decay/vermin</li><li>Not fire-hazard; very good scrap value</li></ul>
+      </div>
+      <div class="info-box warn">
+        <strong>Disadvantages</strong>
+        <ul><li>Prone to corrosion; not suitable for track circuiting</li><li>May become centre-bound; develops rail-seat cracks</li><li>Design is rail-specific</li></ul>
+      </div>
+    </div>
+
+    <h4>C. Cast Iron (CI) Sleepers</h4>
+    <p>Two types used by IR:</p>
+    <ul>
+      <li><strong>CI Pot Sleeper</strong> — pot-shaped, used with MS tie bar</li>
+      <li><strong>CST-9 (CI Central Standard Trial 9) Sleeper</strong> — standard CI sleeper; two pots connected by a tie bar</li>
+    </ul>
+    <div class="two-col">
+      <div class="info-box tip">
+        <strong>Advantages</strong>
+        <ul><li>Less corrosion; less cracking at rail seat</li><li>Easy manufacturing; high scrap value</li></ul>
+      </div>
+      <div class="info-box warn">
+        <strong>Disadvantages</strong>
+        <ul><li>Difficult gauge maintenance; less lateral stability</li><li>Not for track-circuited lines; susceptible to breakage</li><li>Not suitable for mechanical maintenance</li></ul>
+      </div>
+    </div>
+
+    <h4>D. Concrete (PRC/PSC) Sleepers</h4>
+    <p>Invented by French gardener Monnier (inventor of RCC) in 1877; further developed in Austria, Italy, France, Germany, Britain.</p>
+    <div class="two-col">
+      <div class="info-box tip">
+        <strong>Advantages</strong>
+        <ul>
+          <li>More strength &amp; stability; great resistance to buckling</li>
+          <li>Better gauge &amp; alignment; best for mechanical maintenance</li>
+          <li>Best for track-circuited areas</li>
+          <li>No corrosion, no vermin attack, not inflammable</li>
+          <li>Very long life (50–60 years)</li>
+          <li>Mass production using local resources</li>
+        </ul>
+      </div>
+      <div class="info-box warn">
+        <strong>Disadvantages</strong>
+        <ul>
+          <li>Difficult/expensive handling and laying</li>
+          <li>Requires mechanical methods initially</li>
+          <li>Heavily damaged in derailments</li>
+          <li>No scrap value</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Design Concepts for Concrete Sleepers</h4>
+    <ul>
+      <li><strong>German Concept</strong>: Treat sleeper as a rigid continuous beam on a firm, unyielding bed; based on static loading</li>
+      <li><strong>French Concept</strong>: Treat as two separate blocks connected by tie bar; considers differential ballast settlement</li>
+    </ul>
+
+    <h4>RDSO Loading Criteria for Concrete Sleepers</h4>
+    <table>
+      <tr><th>Load Case</th><th>BG Sleeper</th><th>MG Sleeper</th></tr>
+      <tr><td>Vertical only</td><td>15 T at rail seat</td><td>10 T vertical</td></tr>
+      <tr><td>Vertical + centre reaction</td><td>13 T + 0.5× rail seat load at centre</td><td>Similar</td></tr>
+      <tr><td>Vertical + lateral</td><td>13 T vertical + 7 T lateral (outside)</td><td>8 T + 4.5 T lateral</td></tr>
+      <tr><td>BM at rail seat</td><td>1.33 Tm</td><td>—</td></tr>
+      <tr><td>BM at centre</td><td>0.52 Tm</td><td>—</td></tr>
+    </table>
+
+    <h4>Key Concrete Sleeper Types (IR)</h4>
+    <table>
+      <tr><th>Type</th><th>Length</th><th>Weight</th><th>Details</th></tr>
+      <tr><td>Monoblock PSC (Pandrol clip)</td><td>2750 mm</td><td>270 kg</td><td>18 HTS strands 3×3mm; 28-day strength: 525 kg/cm²</td></tr>
+      <tr><td>PCS-12 (for 52 kg rail)</td><td>2750 mm</td><td>267 kg</td><td>BG; pre-stressing force 2730 kg</td></tr>
+      <tr><td>PCS-14 (for 60 kg rail)</td><td>2750 mm</td><td>267 kg</td><td>BG; 28-day strength 525 kg/cm²</td></tr>
+      <tr><td>Monoblock Post-tensioned</td><td>2750 mm</td><td>295 kg</td><td>Depth 180 mm; Pre-stress 3700 kg</td></tr>
+      <tr><td>PCS-17 (MG)</td><td>2000 mm</td><td>158.5 kg</td><td>12 × 3×3 mm strands; BG 28-day: 525 kg/cm²</td></tr>
+      <tr><td>Two-Block RCC (BG yards)</td><td>2475 mm</td><td>170 kg</td><td>Design load: 10 T; Block: 220×300×170 mm</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 08 FITTINGS & FASTENINGS -->
+<div class="topic" id="fastenings">
+  <div class="topic-header">
+    <h3>08 · Fittings &amp; Fastenings</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Purpose</h4>
+    <p>Fittings and fastenings <strong>hold the rails in position</strong> and ensure smooth riding. They maintain level, alignment, and gauge of the track.</p>
+
+    <h4>Fish Plates (Joints)</h4>
+    <p>Fish plates hold two rails together at joints in both horizontal and vertical planes.</p>
+    <table>
+      <tr><th>Property</th><th>Value</th></tr>
+      <tr><td>Carbon</td><td>0.30–0.42%</td></tr>
+      <tr><td>Manganese</td><td>max 0.60%</td></tr>
+      <tr><td>Silicon</td><td>max 0.15%</td></tr>
+      <tr><td>S &amp; P</td><td>max 0.06% each</td></tr>
+      <tr><td>Min Tensile Strength</td><td>5.58–6.51 t/cm²</td></tr>
+      <tr><td>Min Elongation</td><td>20%</td></tr>
+    </table>
+    <p><strong>Key:</strong> Cross-sectional area of fish plate = Cross-sectional area of rail section (equal strength). <strong>Junction/Combination Fish Plates</strong> are used for joining rails of two different sections and eliminate expansion gaps.</p>
+
+    <h4>Spikes &amp; Screws</h4>
+    <table>
+      <tr><th>Fastener</th><th>Use &amp; Key Points</th></tr>
+      <tr><td><strong>Dog Spikes</strong></td><td>Fix rails to wooden sleepers; head looks like dog's ear; 16 mm sq section. 2 spikes on straight, 3 on curves, 4 at joints</td></tr>
+      <tr><td><strong>Round Spikes</strong></td><td>Used with anti-creep bearing plates for fixing rails to sleepers</td></tr>
+      <tr><td><strong>Fang Bolts</strong></td><td>For fastening slide chairs and preserving gauge</td></tr>
+      <tr><td><strong>Screw Spikes (20 mm)</strong></td><td>Plate screws — used in place of round spikes; increase sleeper life</td></tr>
+      <tr><td><strong>Screw Spikes (22 mm)</strong></td><td>Rail screws — used with/without bearing plates; also on bridges and platform lines</td></tr>
+    </table>
+
+    <h4>Bearing Plates</h4>
+    <table>
+      <tr><th>Type</th><th>Cant</th><th>Use</th><th>Size (BG)</th></tr>
+      <tr><td>Mild Steel Canted</td><td>1 in 20</td><td>All joints and curves; provide better bearing area</td><td>260 × 220 × 18 mm</td></tr>
+      <tr><td>Flat MS</td><td>None</td><td>Points &amp; crossings; lead portion of turnout</td><td>260 × 220 × 19 mm</td></tr>
+      <tr><td>CI Anti-Creep</td><td>1 in 20</td><td>Areas prone to creep; fixed with round spikes</td><td>285 × 205 × 65 mm</td></tr>
+      <tr><td>CI for BH rails</td><td>—</td><td>Rail held by spring key</td><td>Varies</td></tr>
+    </table>
+
+    <h4>Other Components for Steel/CI Sleepers</h4>
+    <ul>
+      <li><strong>Loose Jaws</strong> — spring steel; avoids cracking of conventional jaws; replaceable</li>
+      <li><strong>Two-Way Keys</strong> — for steel trough sleepers; tapered at both ends (1 in 32 for BG, length 190 mm)</li>
+      <li><strong>Mota Singh Liner</strong> — overcomes problem of elongated holes in trough sleepers</li>
+      <li><strong>Cotters</strong> — for fixing tie bars to CI sleepers (centre split, side split, solid end split, bent plate)</li>
+      <li><strong>MS Tie Bars</strong> — hold CI sleepers; BG: 2720 mm × 50×13 mm; MG: 1870 mm × 45×10 mm</li>
+    </ul>
+
+    <h4>Elastic Fastenings</h4>
+    <p>Rigid fastenings become loose, crack, and cannot damp vibrations under continuous wheel load → replaced by elastic fastenings.</p>
+    <table>
+      <tr><th>Type</th><th>Toe Load</th><th>Key Features</th></tr>
+      <tr><td><strong>Pandrol Clip (ERC)</strong></td><td>710 kg (deflection 11.4 mm)</td><td>Standard IR fastening; "fit and forget"; Silico-Mn steel 20.6 mm dia; installed with 1.8 kg hammer. Drawback: gauge adjustment impossible; easily removed</td></tr>
+      <tr><td><strong>IRN-202 Clip</strong></td><td>1000 kg (deflection 18.5 mm)</td><td>For two-block RCC sleepers; 18 mm dia; creep resistance &gt;50%. Drawback: corrosion at heel; needs oiling; costly</td></tr>
+      <tr><td><strong>ERC MK-III</strong></td><td>900–1100 kg (deflection 15.5 mm)</td><td>Designed by RDSO; suits 52 &amp; 60 kg rails with liners; 6 mm rubber pads. Drawback: no rail interchangeability; easily removed</td></tr>
+      <tr><td><strong>HM Fastening</strong></td><td>1 tonne per clip</td><td>German design; 4 coach screws; allows interchangeability of 52 and 60 kg rails; angled guide plate for gauge; grooved rubber pad for damping</td></tr>
+      <tr><td><strong>NABLA Fastening</strong></td><td>—</td><td>French design; also allows 52/60 kg rail interchangeability</td></tr>
+      <tr><td><strong>G Clip</strong></td><td>1000–1300 kg (deflection 11.5 mm)</td><td>By Logwell Forge Ltd (India); improved Pandrol; easy with concrete sleepers</td></tr>
+    </table>
+
+    <h4>Rubber Pads</h4>
+    <p>Placed between rails and sleepers. Functions: absorb shocks, dampen vibrations, resist lateral rail movement, prevent abrasion of rail bottom, provide electrical insulation.</p>
+
+    <h4>Testing of Fastenings</h4>
+    <ul>
+      <li><strong>VIBROGIR</strong>: Produces high frequency vibrations (50 Hz input → 700–800 Hz at sleeper, 70g acceleration); 1 hour = 4.05 GMT traffic; 300 hours ≈ 20 years service</li>
+      <li><strong>PULSATOR</strong>: Applies vertical and lateral pressure including vibrations</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 09 BALLAST -->
+<div class="topic" id="ballast">
+  <div class="topic-header">
+    <h3>09 · Ballast</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>What is Ballast?</h4>
+    <p>Ballast is a layer of <strong>broken stones, gravel, moorum or granular material placed below and around sleepers</strong> for distributing loads.</p>
+
+    <h4>Functions of Ballast</h4>
+    <ul>
+      <li>Transfers loads from sleepers to the subgrade</li>
+      <li>Holds sleepers in correct position</li>
+      <li>Imparts elasticity to track</li>
+      <li>Maintains correct levels of two rail lines</li>
+      <li>Protects formation and ensures quick drainage</li>
+    </ul>
+
+    <h4>Requirements of Good Ballast</h4>
+    <ul>
+      <li>Tough and wear-resistant; hard (doesn't crush under loads)</li>
+      <li>Should not absorb water</li>
+      <li>Should resist both attrition and abrasion</li>
+      <li>Durable; should not disintegrate in adverse weather</li>
+    </ul>
+
+    <h4>Types of Ballast</h4>
+    <table>
+      <tr><th>Type</th><th>Best Use</th><th>Notes</th></tr>
+      <tr><td>Broken Stone (Granite, Quartzite, Hard Trap)</td><td>High-speed main line tracks</td><td>Most common in IR; good drainage; economical long-term</td></tr>
+      <tr><td>Sand</td><td>CI pot sleepers</td><td>Coarse sand; good drainage; blows away in wind</td></tr>
+      <tr><td>Moorum</td><td>Initial ballast in new construction; blanketing for black cotton soil</td><td>Decomposed laterite; red/yellow color</td></tr>
+      <tr><td>Coal Ash/Cinder</td><td>Yards and sidings</td><td>Very cheap; easily available; corrosive</td></tr>
+      <tr><td>Others</td><td>Specific uses</td><td>Brickbat, Gravel, Kankar stone, Earth ballast</td></tr>
+    </table>
+
+    <h4>Ballast Cushion (Depth)</h4>
+    <div class="quick-facts">
+      <div class="qf"><span class="label">Wooden Sleeper Tracks</span><span class="val">5.10 cm</span></div>
+      <div class="qf"><span class="label">Steel Sleeper Tracks</span><span class="val">3.80 cm</span></div>
+      <div class="qf"><span class="label">Switches &amp; Crossings</span><span class="val">2.54 cm</span></div>
+    </div>
+
+    <h4>Ballast Volume per Track Metre</h4>
+    <div class="quick-facts">
+      <div class="qf"><span class="label">BG Track</span><span class="val">1.036 m³</span></div>
+      <div class="qf"><span class="label">MG Track</span><span class="val">0.710 m³</span></div>
+      <div class="qf"><span class="label">NG Track</span><span class="val">0.530 m³</span></div>
+    </div>
+
+    <h4>Quality Tests for Ballast</h4>
+    <table>
+      <tr><th>Test</th><th>BG/MG/NG (conversion)</th><th>MG/NG (non-conversion)</th></tr>
+      <tr><td>Abrasion (max)</td><td>30%</td><td>35%</td></tr>
+      <tr><td>Impact (max)</td><td>20%</td><td>30%</td></tr>
+      <tr><td>Water Absorption (max)</td><td>1%</td><td>—</td></tr>
+    </table>
+
+    <h4>Ballast Size Gradation (Sieve Analysis)</h4>
+    <table>
+      <tr><th>Sieve Size (mm)</th><th>% Retained</th></tr>
+      <tr><td>65 mm</td><td>Max 5%</td></tr>
+      <tr><td>40 mm</td><td>40%–60%</td></tr>
+      <tr><td>20 mm</td><td>98% machine-crushed / 95% hand-broken</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 10 TRACK STRESSES -->
+<div class="topic" id="track-stresses">
+  <div class="topic-header">
+    <h3>10 · Track Stresses — Forces, Modulus &amp; Design</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Track Modulus (u)</h4>
+    <p>Track modulus is an <strong>index of track resistance to deformation</strong>. It is defined as the load (kg) per unit rail length required to produce unit depression in the rail.</p>
+    <p>Units: kg/cm²</p>
+    <ul>
+      <li>Initial Track Modulus (Ui): modulus in the initial/loading phase</li>
+      <li>Elastic Track Modulus (Ue): modulus after slacks/voids close</li>
+      <li>IR uses initial load: <strong>4 t for BG, 3 t for MG</strong> to normalize</li>
+    </ul>
+
+    <h4>Forces Acting on Rails</h4>
+    <table>
+      <tr><th>Force Type</th><th>Details</th></tr>
+      <tr><td>Vertical loads</td><td>Dead loads, dynamic augment (speed effect), hammer blow, inertia of reciprocating masses</td></tr>
+      <tr><td>Lateral forces</td><td>Live load movement, eccentric vertical loading, locomotive shunting</td></tr>
+      <tr><td>Longitudinal forces</td><td>Tractive effort, braking forces, thermal forces (especially in welded rails)</td></tr>
+      <tr><td>Contact stresses</td><td>Wheel-rail contact stresses</td></tr>
+      <tr><td>Surface defect stresses</td><td>Flat spots on wheels; low spots on rail</td></tr>
+    </table>
+
+    <h4>Speed Factor (Dynamic Augment)</h4>
+    <p>Dynamic wheel load = Static wheel load × (1 + Speed Factor). IR uses the <strong>German formula (Schram's formula) since 1966</strong>:</p>
+    <div class="formula">For speeds up to 100 km/h:
+  Speed Factor = [1 + (V/58)]   (where V in km/h)
+
+For speeds above 100 km/h:
+  Speed Factor = [1 + (V/72.5)]
+
+Previously (before 1966), Indian Formula was used:
+  Speed Factor = f(V in mph, track modulus in psi)</div>
+
+    <h4>Hammer Blow Effect</h4>
+    <p>Centrifugal forces from rotating masses in driving wheels cause locomotive oscillation. Counterweights are added near wheel rim to balance rotating masses. However, the vertical component of these counterweights creates fluctuating vertical wheel pressure = <strong>Hammer Blow</strong>.</p>
+    <div class="formula">Hammer Blow = M × r × (2πn)² × sin(θ)
+Where: M = net overweight (lbs), r = crank pin radius (ft)
+       n = revolutions/second, θ = crank angle</div>
+
+    <h4>Steam Effect &amp; Inertia of Reciprocating Masses</h4>
+    <ul>
+      <li><strong>Steam effect</strong>: Steam pressure → piston → crank pin → vertical force component varies with crank angle</li>
+      <li><strong>Inertia effect</strong>: Reciprocating masses accelerate/decelerate → modify piston forces → additional variation in wheel-rail force</li>
+      <li>All three effects (hammer blow, steam, inertia) don't peak simultaneously → combined maximum found by summing over 1 complete revolution</li>
+    </ul>
+
+    <h4>Bending Stresses in Rails (Vertical Loads)</h4>
+    <p>Rails behave as beams on elastic foundations (Winkler model). The bending moment formula:</p>
+    <div class="formula">M = (P / (4β)) × e^(-βx) × [cos(βx) + sin(βx)]
+Where: P = isolated vertical load
+       β = (u/4EI)^(1/4)  [characteristic parameter]
+       l = 1/β = characteristic length = (EI/u)^(0.25)
+       EI = flexural stiffness of rail
+       u = track modulus
+       x = distance from load point
+
+BM = 0 at: x = πl/4, 3πl/4, ...
+BM = MAX at: x = 0, πl/2, ...
+
+Permissible bending stress (72 UTS rail) = 23.5 kg/mm²</div>
+
+    <h4>Stresses on Track Structure</h4>
+    <table>
+      <tr><th>Component</th><th>Key Stress Concept</th></tr>
+      <tr><td>Sleeper — Rail Seat Load</td><td>30%–50% of dynamic wheel load (depends on packing condition)</td></tr>
+      <tr><td>Sleeper Conditions</td><td>End-bound (hard at ends, more deflection at centre) vs Centre-bound (loose packing at centre)</td></tr>
+      <tr><td>Ballast</td><td>Pressure max at centre of sleeper width; uniform at depth ≈ sleeper spacing</td></tr>
+      <tr><td>Subgrade</td><td>Receives all live/dead loads; distribution depends on sleeper spacing, ballast depth, compaction, subgrade type</td></tr>
+    </table>
+
+    <h4>Surface Defects — Flats &amp; Low Spots</h4>
+    <ul>
+      <li>A flat on wheel or low spot on rail causes extra stresses</li>
+      <li>Critical speed: ~30 km/h</li>
+      <li>Additional deflection ≈ 1.5 × depth of flat/low spot</li>
+      <li>Additional BM ≈ 370,000 kg·cm for BG Group A routes</li>
+    </ul>
+
+    <h4>Longitudinal Stresses</h4>
+    <ul>
+      <li>Tractive effort: 30–40% of locomotive weight</li>
+      <li>Braking: 5–20% of locomotive weight</li>
+      <li>Trailing load: 10–15% of weight</li>
+      <li>Thermal (welded rails): Tensile in winter (~10.75 kg/mm²), Compressive in summer (~9.5 kg/mm²)</li>
+    </ul>
+
+    <h4>Contact Stresses (Wheel-Rail)</h4>
+    <p>The contact area is elliptical (two cylinders at right angles). Maximum shear stress:</p>
+    <div class="formula">F = 0.3 × √(P/R)   (empirical formula)
+Where: F = maximum contact shear stress (kg/mm²)
+       R = radius of worn-out wheel (mm)  [fully worn condition]
+       P = static wheel load (kg) + 1000 kg (for on-loading on curves)</div>
+
+    <p><strong>Example:</strong> P = 9400 + 1000 = 10,400 kg; Wheel dia = 1092 mm → Radius = 546 mm. Worn radius = 546 − 38 = 508 mm. Then F = 0.3 × √(10400/508) ≈ 0.3 × 4.52 ≈ 1.36 kg/mm²</p>
+  </div>
+</div>
+
+<!-- 11 RESISTANCE TO TRACTION -->
+<div class="topic" id="resistance">
+  <div class="topic-header">
+    <h3>11 · Resistance to Traction</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Introduction</h4>
+    <p>Various forces resist the movement of a train. The locomotive's tractive power must overcome all these resistances. Resistances arise from:</p>
+    <ul>
+      <li>Movement of locomotive parts and friction between them</li>
+      <li>Track profile irregularities</li>
+      <li>Atmospheric resistance at high speeds</li>
+    </ul>
+
+    <h4>Types of Resistance</h4>
+    <table>
+      <tr><th>Type</th><th>Formula</th><th>Notes</th></tr>
+      <tr><td><strong>Frictional Resistance (R₁)</strong></td><td>R₁ = f(W) — empirical; independent of speed</td><td>Includes journal friction (bearing type), internal resistance, rolling resistance (rail-wheel interaction)</td></tr>
+      <tr><td><strong>Wave Action Resistance (R₂)</strong></td><td>R₂ = f(W, V²) — based on experience</td><td>Due to wave action and track irregularities; varies with speed</td></tr>
+      <tr><td><strong>Wind Resistance (R₃)</strong></td><td>R₃ = f(W, V²) — depends on exposed area and wind direction</td><td>Includes side, head, and tail resistance. Max pressure when wind at 60° to train direction</td></tr>
+      <tr><td><strong>Gradient Resistance</strong></td><td>R_g = W × sin θ ≈ W × gradient</td><td>For rising gradient; force acting against direction of motion; component of weight</td></tr>
+      <tr><td><strong>Curve Resistance</strong></td><td>R_c = 0.0004 × W × D (in BG)</td><td>D = degree of curve; due to lateral slip, longitudinal slip, poor maintenance, inadequate superelevation</td></tr>
+    </table>
+
+    <div class="formula">Example: 4° curve, BG, Train weight = 250 tonnes
+Curve Resistance = 0.0004 × 250 × 4 = 0.4 tonnes</div>
+
+    <div class="info-box note">
+      <strong>Important</strong>
+      Total tractive force required = R₁ + R₂ + R₃ + R_gradient + R_curve. All resistances must be overcome for the train to move at desired speed.
+    </div>
+  </div>
+</div>
+
+<!-- 12 RAILWAY ALIGNMENT -->
+<div class="topic" id="alignment">
+  <div class="topic-header">
+    <h3>12 · Railway Alignment</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>What is Alignment?</h4>
+    <p>Alignment = direction and position of the <strong>centre line of the railway track on the ground</strong>.</p>
+    <ul>
+      <li><strong>Horizontal alignment</strong>: direction in plan (straight + curves)</li>
+      <li><strong>Vertical alignment</strong>: direction in vertical plane (gradients, vertical curves)</li>
+    </ul>
+    <p>Railway alignment is a <strong>capital-intensive, once-in-a-lifetime decision</strong> — once built, re-alignment requires additional land acquisition and huge investment.</p>
+
+    <h4>Purposes of a New Railway Line</h4>
+    <ul>
+      <li>Strategic/political considerations; development of backward areas</li>
+      <li>Shortening existing rail routes; connecting trade centers</li>
+      <li>Integrated development of potential areas</li>
+    </ul>
+
+    <h4>Factors Governing Alignment</h4>
+    <ul>
+      <li>Economic: shortest route, min construction + maintenance cost, min operational expenses</li>
+      <li>Maximum safety and comfort; aesthetic considerations</li>
+      <li>Choice of gauge; obligatory/controlling points (cities, major bridges, river crossings, existing passes, tunnel sites)</li>
+      <li>Topography; geological formation; flood/climate effects</li>
+      <li>Position of roads/crossings; proximity of labour and materials</li>
+      <li>Location of stations and yards; religious/historical monuments</li>
+      <li>Traffic and political considerations</li>
+    </ul>
+
+    <h4>Types of Alignment by Topography</h4>
+    <table>
+      <tr><th>Alignment Type</th><th>Description</th></tr>
+      <tr><td>Plain Alignment</td><td>Flat country; easy; straight and nearly level</td></tr>
+      <tr><td>Valley Alignment</td><td>Follows river valleys; natural grading</td></tr>
+      <tr><td>Cross-Country Alignment</td><td>Crosses ridges; requires cuttings/embankments</td></tr>
+      <tr><td>Mountain Alignment — Zigzag</td><td>Track reverses direction repeatedly on slopes</td></tr>
+      <tr><td>Mountain Alignment — Switch-back</td><td>Train reverses at stations; alternate up and down</td></tr>
+      <tr><td>Mountain Alignment — Spiral/Loop</td><td>Complete loop to gain height</td></tr>
+    </table>
+
+    <h4>Mountain Railways — Characteristics</h4>
+    <div class="quick-facts">
+      <div class="qf"><span class="label">Gradient</span><span class="val">&gt;3% (steep)</span></div>
+      <div class="qf"><span class="label">Gauge</span><span class="val">762 or 610 mm NG</span></div>
+      <div class="qf"><span class="label">Max Curve</span><span class="val">Up to 40°</span></div>
+      <div class="qf"><span class="label">Purpose</span><span class="val">Mostly tourist</span></div>
+    </div>
+
+    <p><strong>Important Mountain Railways of India:</strong> Kalka–Shimla, Nilgiri Mountain Railway, Matheran Light Railway, Darjeeling Himalayan Railway, Kangra Valley Railway, Haldwani–Kathgodam Railway</p>
+
+    <h4>Rack Railways</h4>
+    <p>Provided at very steep gradients (&gt;3%). Consists of three rails — one extra toothed rail in the middle. Locomotive has a toothed pinion wheel that meshes with the central rail's grooves to prevent slipping and enable climbing steep grades.</p>
+  </div>
+</div>
+
+<!-- 13 GEOMETRIC DESIGN -->
+<div class="topic" id="geo-design">
+  <div class="topic-header">
+    <h3>13 · Geometric Design of Track</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Purpose of Geometric Design</h4>
+    <p>To ensure smooth and safe ride, achieve maximum speed, carry heavy axle loads, avoid accidents/derailments, ensure least maintenance, and meet aesthetic requirements.</p>
+
+    <h4>Types of Gradients</h4>
+    <table>
+      <tr><th>Gradient</th><th>Definition &amp; Values</th></tr>
+      <tr><td><strong>Ruling Gradient</strong></td><td>Steepest gradient in a section; determines max load that can be hauled. Plain terrain: 1 in 150 to 1 in 250; Hilly: 1 in 100 to 1 in 150</td></tr>
+      <tr><td><strong>Pusher (Compensated) Gradient</strong></td><td>Steeper than ruling gradient (to reduce line length); extra engine needed; provided where ruling gradient can't be maintained economically</td></tr>
+      <tr><td><strong>Momentum Gradient</strong></td><td>Steeper than ruling gradient; overcome by train's momentum; provided in valleys (falling → rising); no obstructions (signals, crossings) allowed nearby</td></tr>
+      <tr><td><strong>Grade in Station Yards</strong></td><td>Very flat; prevents rolling; ensures easy start/smooth stop</td></tr>
+    </table>
+
+    <h4>Compensated Gradient (at Curves)</h4>
+    <p>When a curve is on a ruling gradient, the total resistance (gradient + curvature) exceeds the ruling gradient. So the gradient must be reduced at curves:</p>
+    <div class="formula">Compensation = 0.04% per degree of curve (for BG)
+Gradient at curve = Ruling Gradient − Compensation</div>
+
+    <h4>Degree of Curve</h4>
+    <div class="formula">The degree of a curve (D) = angle subtended at the centre by a 30.5 m (100 ft) arc.
+
+Relation to Radius: R = 1746 / D  (for BG in metres, approximately)
+Or: R (metres) ≈ 1750 / D (degree)</div>
+
+    <h4>Versine of a Curve</h4>
+    <p>Versine = perpendicular distance from midpoint of a chord to the curve. Used to measure existing curve and set out curves on site.</p>
+    <div class="formula">V = C² / (8R)   (approx, for small angles)
+Where: V = versine (m), C = chord length (m), R = radius (m)</div>
+
+    <h4>Setting Out Curves — Methods</h4>
+    <table>
+      <tr><th>Method</th><th>Description</th></tr>
+      <tr><td>Tangential Offset</td><td>Offsets from tangent line to curve points</td></tr>
+      <tr><td>Long Chord Offset</td><td>Offsets from long chord to curve</td></tr>
+      <tr><td>Quartering of Versine</td><td>Bisect chord repeatedly to find intermediate points</td></tr>
+      <tr><td>Chord Deflection</td><td>Deflection angles from chords; used in field</td></tr>
+      <tr><td>Theodolite</td><td>Most accurate; uses deflection angles</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 14 CANT & SUPERELEVATION -->
+<div class="topic" id="cant">
+  <div class="topic-header">
+    <h3>14 · Cant, Superelevation &amp; Transition Curves</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>What is Cant?</h4>
+    <p>Cant (Ca) = <strong>difference in elevation between outer and inner rails on a curve</strong>. Outer rail is raised above inner rail.</p>
+    <p>Purpose: distribute loads evenly, reduce wear and tear, balance lateral forces, and provide smooth comfortable ride.</p>
+
+    <h4>Centrifugal Force on a Curved Track</h4>
+    <div class="formula">Radial acceleration: a = V²/R
+Centrifugal Force: F = m × (V²/R) = (W/g) × (V²/R)
+Where: W = weight of vehicle, g = gravity, V = speed (m/s), R = radius (m)</div>
+
+    <h4>Equilibrium Superelevation</h4>
+    <div class="formula">e = GV² / (127R)   [standard formula]
+Where: e = superelevation (mm)
+       G = gauge + rail width (1676 mm for BG)
+       V = speed (km/h)
+       R = radius of curve (m)
+
+For BG: e = 1676 × V² / (127 × R) ≈ 13.2 × V²/R (mm)
+
+Equilibrium Speed = speed at which centrifugal force is completely balanced by the cant provided</div>
+
+    <h4>Key Definitions</h4>
+    <table>
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td><strong>Equilibrium Speed</strong></td><td>Speed at which centrifugal force = cant effect; no lateral force on rails</td></tr>
+      <tr><td><strong>Cant Deficiency (Cd)</strong></td><td>Actual cant &lt; equilibrium cant (train going FASTER than equilibrium speed)</td></tr>
+      <tr><td><strong>Cant Excess (Ce)</strong></td><td>Actual cant &gt; equilibrium cant (train going SLOWER than equilibrium speed)</td></tr>
+    </table>
+
+    <h4>Limiting Values of Cant (Indian Railways)</h4>
+    <table>
+      <tr><th>Parameter</th><th>BG</th><th>MG</th></tr>
+      <tr><td>Maximum Cant (Ca max)</td><td>165 mm</td><td>90 mm</td></tr>
+      <tr><td>Cant Deficiency (Cd max)</td><td>75 mm</td><td>50 mm</td></tr>
+      <tr><td>Cant Excess (Ce max)</td><td>75 mm</td><td>65 mm</td></tr>
+    </table>
+
+    <h4>Negative Superelevation</h4>
+    <p>When a branch line branches off from a main line curve, the superelevation of the branch line may be in the opposite direction to that of the main line — this is negative superelevation.</p>
+    <p><strong>Calculation Steps:</strong></p>
+    <div class="step"><div class="step-num">1</div><div>Calculate equilibrium superelevation: e = GV²/127R</div></div>
+    <div class="step"><div class="step-num">2</div><div>Reduce by permissible cant deficiency: x = e − Cd (BG: Cd = 75 mm; MG: 50 mm)</div></div>
+    <div class="step"><div class="step-num">3</div><div>Determine max permissible speed for 'x' and adopt smaller of safe speed and max permissible</div></div>
+
+    <h4>Transition Curves</h4>
+    <p>A transition curve gradually changes the curvature from zero (straight) to the full circular curve radius. This allows gradual attainment of superelevation and centrifugal force build-up.</p>
+    <h4>Requirements of Ideal Transition Curve</h4>
+    <ul>
+      <li>Tangential to the straight at beginning</li>
+      <li>Joins circular curve tangentially at the end</li>
+      <li>Curvature increases at same rate as superelevation</li>
+      <li>Length adequate to attain final superelevation</li>
+    </ul>
+    <h4>Types of Transition Curves</h4>
+    <table>
+      <tr><th>Type</th><th>Features</th><th>Use</th></tr>
+      <tr><td><strong>Euler's Spiral</strong></td><td>Theoretically ideal; mathematically complex</td><td>Not preferred in practice</td></tr>
+      <tr><td><strong>Cubical Spiral</strong></td><td>Good transition; difficult to set out on field</td><td>Limited use</td></tr>
+      <tr><td><strong>Cubic Parabola</strong></td><td>Easy to calculate and set on field; cant and curvature increase at same rate</td><td><span class="tag green">Used by Indian Railways</span></td></tr>
+    </table>
+
+    <h4>Length of Transition Curve (IR — max of 3 values)</h4>
+    <div class="formula">L = Maximum of:
+1. L₁ = 0.008 × Ca × Vm    (rate of change of cant)
+2. L₂ = 0.008 × Cd × Vm    (rate of change of cant deficiency)
+3. L₃ = 0.72 × Ca           (rate of change of superelevation)
+Where: Ca = actual cant (mm), Cd = cant deficiency (mm), Vm = max speed (km/h)</div>
+
+    <h4>Compound &amp; Reverse Curves</h4>
+    <ul>
+      <li><strong>Compound Curve</strong>: Two circular curves of different radii in the SAME direction</li>
+      <li><strong>Reverse Curve</strong>: Two circular curves in OPPOSITE directions</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 15 POINTS & CROSSINGS -->
+<div class="topic" id="points">
+  <div class="topic-header">
+    <h3>15 · Points &amp; Crossings</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Terminology</h4>
+    <table>
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td><strong>Points</strong></td><td>Aid in diverting vehicles from one track to another</td></tr>
+      <tr><td><strong>Crossings (Frogs)</strong></td><td>Provide gaps in rails for wheel flanges to move from one track to another</td></tr>
+      <tr><td><strong>Turnout</strong></td><td>Complete arrangement of points AND crossings (= P&amp;C layout)</td></tr>
+      <tr><td><strong>Left Hand Turnout</strong></td><td>Branch goes to left of main line</td></tr>
+      <tr><td><strong>Right Hand Turnout</strong></td><td>Branch goes to right of main line</td></tr>
+      <tr><td><strong>Facing Direction</strong></td><td>Vehicle first meets the POINT end</td></tr>
+      <tr><td><strong>Trailing Direction</strong></td><td>Vehicle first meets the CROSSING end</td></tr>
+    </table>
+
+    <h4>Switches — Components</h4>
+    <p>A switch diverts the locomotive from one track to another. Components:</p>
+    <ul>
+      <li>A pair of Stock rails; A pair of Tongue rails; A pair of Heel blocks</li>
+      <li>A number of Slide chairs; A Gauge tie plate; Two or more Stretcher bars</li>
+    </ul>
+
+    <h4>Types of Switches</h4>
+    <table>
+      <tr><th>Type</th><th>Description</th><th>Status</th></tr>
+      <tr><td>Stub Switch</td><td>No separate tongue rail; a portion of track is physically shifted</td><td><span class="tag red">Not used by IR</span></td></tr>
+      <tr><td>Split Switch — Loose Heel</td><td>Tongue rail hinged at one end (free at heel)</td><td><span class="tag green">Standard IR</span></td></tr>
+      <tr><td>Split Switch — Fixed Heel</td><td>Tongue rail fixed at heel; pivots at toe</td><td><span class="tag yellow">Less common</span></td></tr>
+    </table>
+
+    <h4>Key Switch Definitions</h4>
+    <table>
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td>Switch Angle</td><td>Angle between gauge face of stock rail and tongue rail at theoretical toe in closed position</td></tr>
+      <tr><td>Flangeway Clearance</td><td>Distance between adjoining faces of running rail and wing rail at nose of crossing</td></tr>
+      <tr><td>Heel Divergence</td><td>Distance between gauge faces of stock rail and tongue rail at heel of switch</td></tr>
+      <tr><td>Throw of Switch</td><td>Distance tongue rail moves from closed position to open position</td></tr>
+      <tr><td>Undercut Switch</td><td>Tongue rail is undercut (thinner at toe) to fit against stock rail</td></tr>
+      <tr><td>Overriding Switch</td><td>Tongue rail rides over the stock rail</td></tr>
+    </table>
+
+    <h4>Crossings (Frogs)</h4>
+    <p>A crossing/frog = point where two gauge faces cross each other to permit wheel flanges to move from one track to another.</p>
+    <p><strong>Components:</strong></p>
+    <ul>
+      <li>Point rail and Splice rail (forming actual nose = ANC, and theoretical nose = TNC)</li>
+      <li>Two wing rails (with Flare at entrance and Throat at narrowest point)</li>
+      <li>A pair of Check rails (to keep wheels on correct path)</li>
+    </ul>
+
+    <h4>Types of Crossings</h4>
+    <table>
+      <tr><th>Based On</th><th>Types</th></tr>
+      <tr><td>Geometry</td><td>Acute angle (V-crossing), Obtuse/Diamond crossing, Square crossing</td></tr>
+      <tr><td>Material</td><td>Cast Manganese Steel (CMS) crossing</td></tr>
+      <tr><td>Mechanism</td><td>Spring/Movable crossing</td></tr>
+    </table>
+
+    <h4>Number &amp; Angle of Crossing</h4>
+    <p>Three methods to measure crossing number:</p>
+    <table>
+      <tr><th>Method</th><th>Used By</th><th>Definition</th></tr>
+      <tr><td>Centre Line Method</td><td>UK &amp; USA</td><td>Ratio based on centreline geometry</td></tr>
+      <tr><td>Right Angle Method</td><td>Indian Railways</td><td>N = cot(α); where α is the angle of crossing</td></tr>
+      <tr><td>Isosceles Triangle Method</td><td>Some countries</td><td>Based on isosceles triangle geometry</td></tr>
+    </table>
+
+    <h4>Components of a Turnout</h4>
+    <div class="formula">CL = Curve Lead (total length from toe of switch to nose of crossing)
+SL = Switch Lead (from toe of switch to heel)
+L  = Lead of Crossing = CL − SL
+G  = Gauge
+α  = Angle of Crossing
+θ  = Switch Angle
+d  = Heel Divergence
+R  = Radius of Turnout Curve</div>
+
+    <h4>Maintenance of Points &amp; Crossings</h4>
+    <ul>
+      <li>Remove/prevent creep using anti-creep brackets</li>
+      <li>Check sleepers for proper spacing and relative movement</li>
+      <li>Keep fastenings tight; maintain proper drainage</li>
+      <li>Screen ballast near P&amp;C; maintain correct gauge</li>
+      <li>Maintain clearances between wing rail, check rail, and tongue rail</li>
+      <li>Maintain track alignment at P&amp;C</li>
+      <li>Lubricate various components regularly</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 16 TRACK LAYOUTS -->
+<div class="topic" id="track-layouts">
+  <div class="topic-header">
+    <h3>16 · Track Layouts</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Common Track Layouts</h4>
+    <table>
+      <tr><th>Layout</th><th>Description</th></tr>
+      <tr><td><strong>Crossover</strong></td><td>Allows vehicles to cross from one parallel track to another; most common layout</td></tr>
+      <tr><td><strong>Diamond Crossing</strong></td><td>Two tracks cross each other at an angle; no switching (straight-through only)</td></tr>
+      <tr><td><strong>Single Slip</strong></td><td>Diamond crossing with ONE switch — allows crossing + one diagonal movement</td></tr>
+      <tr><td><strong>Double Slip</strong></td><td>Diamond crossing with switches on BOTH sides — allows all four movements</td></tr>
+      <tr><td><strong>Scissors Crossover</strong></td><td>Two crossovers overlapping to save space; 4 pairs of switches + 6 acute crossings + 2 obtuse crossings; used where space is limited</td></tr>
+      <tr><td><strong>Gauntleted Track</strong></td><td>Two tracks interleaved on same sleepers (no switches); used for bridge repairs or mixed gauge</td></tr>
+      <tr><td><strong>Gathering Line (Ladder Track)</strong></td><td>A track where multiple parallel tracks merge/gather; defined by turnout angles and inclination</td></tr>
+      <tr><td><strong>Triangle</strong></td><td>Used to reverse direction of an engine; consists of 1 symmetrical split + 2 turnouts; avoids costly turntables</td></tr>
+      <tr><td><strong>Double Junction</strong></td><td>Two or more main tracks with branch lines going in same direction; uses turnouts + diamond crossings</td></tr>
+      <tr><td><strong>Herringbone Grid</strong></td><td>Marshalling yard layout for approximately equal length sidings; not popular</td></tr>
+    </table>
+
+    <h4>Crossover Calculation Methods</h4>
+    <ul>
+      <li><strong>Cole's Method</strong>: Geometric method for crossover layout</li>
+      <li><strong>IRS Method</strong>: Indian Railway Standard method for crossover design</li>
+    </ul>
+
+    <div class="info-box blue">
+      <strong>Scissors Crossover — Key Numbers</strong>
+      4 pairs of switches + 6 acute angle crossings + 2 obtuse angle crossings + check rails. Provided where two separate crossovers cannot fit due to space constraints.
+    </div>
+  </div>
+</div>
+
+<!-- 17 SIGNALLING -->
+<div class="topic" id="signalling">
+  <div class="topic-header">
+    <h3>17 · Signalling &amp; Interlocking</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Purpose of Signalling</h4>
+    <p>Signalling <strong>controls and regulates the movement of trains safely and efficiently</strong>, and maximizes utilization of existing tracks.</p>
+
+    <h4>Objectives of Signalling</h4>
+    <ul>
+      <li>Regulate trains to run safely at max permissible speeds</li>
+      <li>Maintain safe distance between trains in same direction</li>
+      <li>Ensure safety of crossing/meeting trains</li>
+      <li>Provide facilities for safe and efficient shunting</li>
+      <li>Regulate arrival/departure from station yards</li>
+      <li>Guide trains at restricted speeds during track maintenance</li>
+      <li>Ensure safety at road level crossings</li>
+    </ul>
+
+    <h4>Classification of Signals</h4>
+    <table>
+      <tr><th>Category</th><th>Types</th></tr>
+      <tr><td><strong>Audible Signals</strong></td><td>Detonators / Fog signals — used in poor visibility. Contain explosive material; fixed to rail ~90 m ahead of signal; explode when train passes → alerts driver</td></tr>
+      <tr><td><strong>Visible — Hand Signals</strong></td><td>Red flag (danger/stop) and Green flag (proceed)</td></tr>
+      <tr><td><strong>Visible — Fixed Signals</strong></td><td>Permanently installed; don't move (stop signals) or can be moved (caution indicators)</td></tr>
+    </table>
+
+    <h4>Fixed Signal Types</h4>
+    <table>
+      <tr><th>Signal</th><th>Description</th></tr>
+      <tr><td><strong>Semaphore</strong></td><td>Greek "sema" (sign) + "phore" (bear). Arm at horizontal = danger (ON); arm at 45° = clear (OFF); at night: red light = danger, green = clear</td></tr>
+      <tr><td><strong>Warner/Distant Signal</strong></td><td>Permissive signal — warns driver of approaching stop signal; positioned 600–1000 m before home signal</td></tr>
+      <tr><td><strong>Coloured Light Signals</strong></td><td>Modern signals; use 2, 3, or 4 aspect lights. Red = stop; Yellow = caution; Green = proceed; Yellow+Green = proceed at caution</td></tr>
+      <tr><td><strong>Calling-on Signal</strong></td><td>Small signal below main signal; allows train to enter occupied section cautiously</td></tr>
+      <tr><td><strong>Co-acting Signal</strong></td><td>Two signals at same location showing same aspect; placed to improve visibility when sight is restricted</td></tr>
+      <tr><td><strong>Repeater Signal</strong></td><td>Repeats the aspect of another signal not clearly visible</td></tr>
+      <tr><td><strong>Shunt Signal</strong></td><td>Controls shunting movements within a station/yard</td></tr>
+      <tr><td><strong>Point Signal</strong></td><td>Indicates position (setting) of a point (switch)</td></tr>
+      <tr><td><strong>Trap Indicator</strong></td><td>A trap = device that derails a vehicle in "open" position; trap indicator shows whether trap is open or closed</td></tr>
+    </table>
+
+    <h4>Caution Indicators (for track maintenance/engineering work)</h4>
+    <ul>
+      <li><strong>Caution Indicator</strong>: signals driver to reduce speed</li>
+      <li><strong>Speed Indicator</strong>: shows the restricted speed to be maintained</li>
+      <li><strong>Stop Indicator/Stop Board</strong>: absolute stop required</li>
+      <li><strong>Termination Indicator</strong>: marks end of speed restriction zone — normal speed can resume</li>
+    </ul>
+
+    <h4>Interlocking — Introduction</h4>
+    <p>Interlocking is an arrangement of signals, points, and apparatus <strong>interconnected so they can only operate in a predetermined sequence</strong> — preventing conflicting movements of trains.</p>
+    <p><strong>Why Needed:</strong> Increase in points &amp; signals, high speeds, elimination of human error</p>
+
+    <h4>Essentials of Interlocking</h4>
+    <ul>
+      <li>(a) Signal cannot be cleared unless all points are correctly set, facing points locked, and level crossings closed</li>
+      <li>(b) Line must be fully isolated (no loose wagons can enter) before signal is cleared</li>
+      <li>(c) After signal is cleared, points/locks cannot be changed until signal is replaced to "on"</li>
+      <li>(d) Two conflicting signals cannot be cleared simultaneously</li>
+      <li>(e) Points should be interlocked to avoid conflicting movements wherever possible</li>
+    </ul>
+
+    <h4>Methods of Interlocking</h4>
+    <table>
+      <tr><th>Method</th><th>Description</th></tr>
+      <tr><td><strong>Tappets and Locks System</strong></td><td>Mechanical locking; tappets and lock bars prevent conflicting operation; oldest and most common traditional system</td></tr>
+      <tr><td><strong>Key System</strong></td><td>Keys are extracted when points are set; keys release/lock signals; simple mechanical system</td></tr>
+      <tr><td><strong>Route Relay System</strong></td><td>Most modern; electrically operated signals and points; reduces labour and maintenance; eliminates mechanical errors</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 18 TRAIN ACCIDENTS -->
+<div class="topic" id="accidents">
+  <div class="topic-header">
+    <h3>18 · Train Accident Studies</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Definition</h4>
+    <p>Any occurrence that <strong>does or may affect the safety of the railways, its engines, rolling stock, permanent way, works, passengers, or personnel, or causes delays or losses</strong> is called an accident.</p>
+
+    <h4>Classification of Accidents</h4>
+    <table>
+      <tr><th>Category</th><th>Sub-Types</th></tr>
+      <tr><td>Consequential Accidents</td><td>Collisions, Derailments, Accidents at level crossings, Fire accidents, Flood/breaches</td></tr>
+      <tr><td>Miscellaneous Accidents</td><td>Other incidents affecting safety or operations</td></tr>
+    </table>
+
+    <h4>Major Accident Types</h4>
+    <table>
+      <tr><th>Type</th><th>Proportion</th><th>Causes</th></tr>
+      <tr><td><strong>Collisions</strong></td><td>~7% of all accidents but 38% of deaths</td><td>Head-on, rear-end, side collisions; failure of staff in communication/duties</td></tr>
+      <tr><td><strong>Derailments</strong></td><td>Most common type</td><td>Track defects, vehicle defects, signalling/interlocking defects, human failure, defective equipment operation</td></tr>
+      <tr><td><strong>Level Crossing Accidents</strong></td><td>—</td><td>IR had 37,345 level crossings (as of March 2004); only 16,607 were manned; only 14,500 had telephone systems</td></tr>
+      <tr><td><strong>Fire Accidents</strong></td><td>—</td><td>Short circuit in coach wiring; inflammable materials (petrol, kerosene, gas cylinders) inside trains</td></tr>
+      <tr><td><strong>Flood/Breach Accidents</strong></td><td>—</td><td>Heavy rain/cloudbursts affecting bridges/embankments; watchmen placed at vulnerable locations</td></tr>
+    </table>
+
+    <h4>Nadal's Formula — Derailment Analysis</h4>
+    <p>When a wheel climbs over the rail (flanging), derailment occurs. The <strong>Y/Q ratio (derailment coefficient)</strong> determines risk:</p>
+    <div class="formula">Y/Q ≤ tan(α − φ) / (1 + tan(α) × tan(φ))
+Where: Y = lateral force on wheel (kg)
+       Q = vertical force on wheel (kg)
+       α = flange contact angle (usually 60°–70°)
+       φ = friction angle = arctan(μ) where μ = friction coefficient ≈ 0.3
+
+Y/Q ratio must be kept as low as possible to prevent derailment.
+Indian Railways limiting value: Y/Q ≤ 0.8</div>
+
+    <h4>Notable Train Accidents in India</h4>
+    <table>
+      <tr><th>Accident</th><th>Date</th><th>Deaths</th><th>Cause</th></tr>
+      <tr><td>Bihar Train Derailment</td><td>June 6, 1981</td><td>~800</td><td>Train fell into Bagmati River (7 of 9 coaches)</td></tr>
+      <tr><td>Firozabad Train Collision</td><td>August 20, 1995</td><td>~300</td><td>Two Delhi-bound trains collided</td></tr>
+      <tr><td>Gaisal Train Crash</td><td>August 1, 1999</td><td>&gt;300</td><td>Awadh-Assam Express rammed Brahmaputra Mail</td></tr>
+      <tr><td>Khanna Rail Tragedy</td><td>November 26, 1998</td><td>212</td><td>Broken rail track; two trains collided</td></tr>
+      <tr><td>Kushinagar Accident</td><td>April 26, 2018</td><td>~25 children</td><td>School bus hit by speeding train at unmanned crossing</td></tr>
+    </table>
+
+    <h4>Safety Measures by Indian Railways</h4>
+    <ul>
+      <li>Rehabilitation of tracks, bridges, rolling stock</li>
+      <li>Inspections of signalling, wagons, locomotive maintenance</li>
+      <li>Training and performance monitoring of operational staff</li>
+      <li>Driver counselling on driving techniques</li>
+      <li>Auxiliary warning systems, axle counters, route relay interlocking, track circuiting</li>
+      <li>Surprise checks for inflammable/explosive materials</li>
+      <li>Whistle boards/speed breakers and road signs at unmanned level crossings</li>
+      <li>Audio-visual publicity for road users on level crossing safety</li>
+      <li>Disaster management courses for staff/officers</li>
+      <li>Multi-disciplinary approach to railway safety</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════ PART 2: AIRPORT ════════════════════ -->
+<div class="part-header">
+  <span class="part-badge airport">Part 2</span>
+  <h2>Airport Engineering</h2>
+</div>
+
+<!-- 19 AIRPORT PLANNING -->
+<div class="topic" id="airport-intro">
+  <div class="topic-header">
+    <h3>19 · Airport Planning — Site Selection, Zoning &amp; Requirements</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Key Airport Terminology</h4>
+    <table>
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td>ICAO</td><td>International Civil Aviation Organization — global standards body</td></tr>
+      <tr><td>Apron</td><td>Area for loading/unloading cargo &amp; passengers, parking, refueling aircraft</td></tr>
+      <tr><td>Hanger</td><td>Shed for housing, servicing, and repairing aircraft</td></tr>
+      <tr><td>Taxiway</td><td>Pathway for aircraft taxiing between runway and apron</td></tr>
+      <tr><td>Terminal Building</td><td>Passenger waiting, quarantine, customs, refreshment, airport management</td></tr>
+    </table>
+
+    <h4>Airport Classification (ICAO)</h4>
+    <table>
+      <tr><th>Code</th><th>Type</th><th>Reference Field Length</th></tr>
+      <tr><td>A</td><td>Large International</td><td>&gt;1800 m</td></tr>
+      <tr><td>B</td><td>International</td><td>1200–1800 m</td></tr>
+      <tr><td>C</td><td>National</td><td>900–1200 m</td></tr>
+      <tr><td>D</td><td>Regional</td><td>750–900 m</td></tr>
+      <tr><td>E</td><td>Local/Aerodrome</td><td>600–750 m</td></tr>
+    </table>
+
+    <h4>Planning Considerations — Capacity Analysis</h4>
+    <ul>
+      <li><strong>Adequacy of existing airport:</strong> aprons &amp; servicing, terminal building capacity, runway/taxiway capacity, approach suitability</li>
+      <li><strong>Improving capacity:</strong> new runways, high-speed exit taxiways, improved traffic control, revising terminal/apron plans</li>
+      <li><strong>Traffic forecast:</strong> 15–20 years ahead; future aircraft types and peak hour movements</li>
+    </ul>
+
+    <h4>Site Selection Criteria</h4>
+    <div class="two-col">
+      <div>
+        <ul>
+          <li>Atmospheric/meteorological conditions</li>
+          <li>Land availability for future expansion</li>
+          <li>Availability of utilities (power, water)</li>
+          <li>Type of surrounding development</li>
+          <li>Economy of construction</li>
+          <li>Ground accessibility</li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li>Presence of other nearby airports</li>
+          <li>Regional development plans</li>
+          <li>Soil characteristics</li>
+          <li>Surrounding obstructions</li>
+          <li>Topography of site</li>
+          <li>Intended use/purpose of airport</li>
+        </ul>
+      </div>
+    </div>
+
+    <h4>Airport Size — Factors</h4>
+    <ul>
+      <li>Elevation of site (↑ elevation → lower air density → longer runway needed)</li>
+      <li>Meteorological conditions (wind direction/velocity, temperature)</li>
+      <li>Aircraft performance characteristics (takeoff/landing run required)</li>
+      <li>Volume of traffic (peak hour affects runway, taxiway, apron size)</li>
+    </ul>
+
+    <h4>Traffic Forecasting in Aviation</h4>
+    <ul>
+      <li>Distance, population, industrial character of area</li>
+      <li>Economic character; existence of competition; geographical factors</li>
+      <li>Origin/destination of trips; trade area of airport</li>
+      <li>National traffic trends; trends in competing transport modes</li>
+      <li>Number/type of aircraft; performance characteristics</li>
+      <li>Peak hour volume; number of trips generated</li>
+    </ul>
+
+    <h4>Obstructions / Imaginary Surfaces</h4>
+    <p>Imaginary surfaces define the 3D space around an airport that must be kept clear of obstructions:</p>
+    <table>
+      <tr><th>Surface</th><th>Description</th></tr>
+      <tr><td>Approach Surface</td><td>Trapezoidal surface sloping upward from runway end</td></tr>
+      <tr><td>Conical Surface</td><td>Slopes upward from the outer edge of horizontal surface</td></tr>
+      <tr><td>Horizontal Surface</td><td>Horizontal plane 45 m above airport elevation</td></tr>
+      <tr><td>Take-off Climb Surface</td><td>Defines obstacle clearance for departing aircraft</td></tr>
+      <tr><td>Transitional Surface</td><td>Sloping surface connecting approach and horizontal surfaces</td></tr>
+    </table>
+
+    <h4>Objects with Actual Heights — Obstruction Criteria</h4>
+    <ul>
+      <li>Within 4.5 km of runway: height &gt; 30 m = obstruction</li>
+      <li>Beyond 4.5 km: if height above 30 m is &gt;7.5 m per additional 1.5 km</li>
+      <li>Within 15 km: height &gt; 75 m = obstruction</li>
+      <li>Any object whose height &gt; 150 m within the circle</li>
+    </ul>
+
+    <h4>Clear Zone</h4>
+    <ul>
+      <li>Innermost/most critical portion of approach zone</li>
+      <li>Provided at ends of runways</li>
+      <li>Must be a level area (except minor obstructions like fences, ditches)</li>
+    </ul>
+
+    <h4>Zoning Types</h4>
+    <ul>
+      <li><strong>Height Zoning</strong>: Protects approaches from obstructions; standards depend on airport size and aircraft type</li>
+      <li><strong>Land Use Zoning</strong>: Governs type of development (closely related and remotely related uses)</li>
+    </ul>
+
+    <h4>Environmental Impact</h4>
+    <table>
+      <tr><th>Document</th><th>Purpose</th></tr>
+      <tr><td>EIA (Environmental Impact Assessment)</td><td>Studies potential environmental effects; covers wildlife habitats, recreational areas, drainage changes</td></tr>
+      <tr><td>EIS (Environmental Impact Statement)</td><td>Adverse effects that can't be avoided; alternatives; remedial measures; project importance</td></tr>
+      <tr><td>EMP (Environmental Management Plan)</td><td>Detailed recommendations/plan with resources, schedule, protective measures, cost estimates</td></tr>
+    </table>
+
+    <h4>Environmental Factors to Assess</h4>
+    <ul>
+      <li>Ecological: coastal zones, endangered species, fauna/flora</li>
+      <li>Engineering/Economic: construction cost, economic benefits, energy consumption, flood hazards</li>
+      <li>Pollution: air quality, water quality, noise, construction impacts</li>
+      <li>Social: parks/playgrounds, cultural/historical places, archaeological resources, scenic beauty</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 20 RUNWAY DESIGN -->
+<div class="topic" id="runway">
+  <div class="topic-header">
+    <h3>20 · Runway Design — Orientation, Length &amp; Geometry</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Runway Orientation Factors</h4>
+    <ul>
+      <li>Number of runways = depends on traffic volume</li>
+      <li>Direction: minimize delay; shortest taxiway; adequate air traffic separation</li>
+    </ul>
+
+    <h4>Wind and Runway Orientation</h4>
+    <table>
+      <tr><th>Concept</th><th>Explanation</th></tr>
+      <tr><td><strong>Head Wind</strong></td><td>Wind opposing direction of aircraft movement. Benefits: braking effect during landing + greater wing uplift during takeoff → reduces runway length by up to 10%</td></tr>
+      <tr><td><strong>Cross Wind Component</strong></td><td>Wind at angle θ to runway. Must not exceed 25 km/h for safe operation</td></tr>
+      <tr><td><strong>Wind Coverage</strong></td><td>% of time per year when cross wind component ≤ 25 km/h. Minimum 95% coverage required; 98–100% for busy airports</td></tr>
+      <tr><td><strong>Wind Rose</strong></td><td>Graphical representation of wind data (direction + velocity) over 5–10 years. Irregular "rose" shape. Each direction assumed to cover 22.5°. Determines optimal runway orientation</td></tr>
+    </table>
+
+    <h4>Basic Runway Length — Assumptions</h4>
+    <ul>
+      <li>No wind blowing; aircraft at full capacity; airport at sea level</li>
+      <li>No wind en route to destination; runway is level; standard temperature (15°C)</li>
+    </ul>
+
+    <h4>Corrections to Basic Runway Length</h4>
+    <table>
+      <tr><th>Correction</th><th>Formula/Rule</th></tr>
+      <tr><td><strong>Elevation</strong></td><td>Add 7% per 300 m rise above MSL (ICAO)</td></tr>
+      <tr><td><strong>Temperature</strong></td><td>After elevation correction, add 1% for every 1°C rise in Airport Reference Temperature above standard. Standard temp = 15°C − (6.5°C per 1000 m elevation). If elevation + temperature correction &gt;35% → model test required (ICAO)</td></tr>
+      <tr><td><strong>Gradient</strong></td><td>After elevation + temperature, add 20% per 1% effective gradient (FAA). Effective gradient = (highest − lowest point) ÷ total length</td></tr>
+    </table>
+
+    <div class="formula">Corrected Runway Length = Basic Length
+   × (1 + 0.07 × H/300)              [elevation correction]
+   × (1 + 0.01 × (Tref − Tstd))       [temperature correction]
+   × (1 + 0.20 × G)                   [gradient correction]
+Where: H = elevation above MSL (m), G = effective gradient (%)</div>
+
+    <h4>Geometric Design of Runway — ICAO Standards</h4>
+    <table>
+      <tr><th>Parameter</th><th>Specification</th></tr>
+      <tr><td>Width</td><td>45 to 18 m (depending on airport code); central ~12 m on each side carries max loading</td></tr>
+      <tr><td>Longitudinal Gradient (max)</td><td>1% (A, B codes); 2% (C, D, E codes)</td></tr>
+      <tr><td>Effective Gradient (max)</td><td>1% for A/B; 2% for C/D/E</td></tr>
+      <tr><td>Rate of Change of Grade</td><td>Max per 30 m of vertical curve length (varies by code)</td></tr>
+      <tr><td>Distance between grade changes</td><td>≥ change in slope × prescribed factor</td></tr>
+      <tr><td>Sight Distance (A,B,C)</td><td>2 points 3 m above surface should be mutually visible for ½ runway length</td></tr>
+      <tr><td>Sight Distance (D,E)</td><td>Any point 3 m above to all points 2 m above, for ≥ ½ runway length</td></tr>
+      <tr><td>Transverse Gradient (A,B,C)</td><td>Runway: 1.5%; Shoulders: 2.5%; Remaining: 5%</td></tr>
+      <tr><td>Transverse Gradient (D,E)</td><td>2%</td></tr>
+    </table>
+
+    <h4>Balanced Field Concept</h4>
+    <p>For a multi-engine aircraft with engine failure at critical speed V1:</p>
+    <ul>
+      <li><strong>Case 1</strong>: Engine fails at V → uses runway + stopway + clearway of specific lengths</li>
+      <li><strong>Case 2</strong>: Engine fails at V1 → balanced field: go-distance = stop-distance</li>
+      <li><strong>Case 3</strong>: Engine fails at V2 → longer runway needed with shorter clearway</li>
+    </ul>
+    <p>The <strong>balanced field length</strong> is where the accelerate-go distance equals the accelerate-stop distance.</p>
+
+    <h4>Runway Patterns</h4>
+    <table>
+      <tr><th>Pattern</th><th>Description &amp; Capacity</th></tr>
+      <tr><td>Single Runway</td><td>Simplest; one runway for all operations; limited capacity</td></tr>
+      <tr><td>Parallel Runways</td><td>Two or more runways with same orientation; greatly increases capacity</td></tr>
+      <tr><td>Intersecting Runways</td><td>Two runways crossing each other; used when prevailing winds change direction</td></tr>
+      <tr><td>Divergent Runways</td><td>Two runways angled apart from common threshold; good wind coverage</td></tr>
+    </table>
+
+    <div class="info-box note">
+      <strong>Airport Reference Temperature</strong>
+      T_ref = T1 + (T2 − T1)/3
+      Where T1 = monthly mean of average daily temperature for hottest month
+      T2 = monthly mean of maximum daily temperature for same month
+    </div>
+  </div>
+</div>
+
+<!-- 21 TAXIWAY -->
+<div class="topic" id="taxiway">
+  <div class="topic-header">
+    <h3>21 · Taxiway Geometrics &amp; Exit Taxiway Design</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Taxiway Design Parameters (ICAO)</h4>
+    <table>
+      <tr><th>Parameter</th><th>A, B</th><th>C, D, E</th></tr>
+      <tr><td>Longitudinal Gradient</td><td>1.5%</td><td>3%</td></tr>
+      <tr><td>Rate of Change of Grade (per 30 m)</td><td>1.0%</td><td>1.2%</td></tr>
+      <tr><td>Sight Distance</td><td>195 m (from 2.1 m above txwy)</td><td>300 m (from 3 m above txwy)</td></tr>
+      <tr><td>Transverse Gradient</td><td>1.5%</td><td>2%</td></tr>
+      <tr><td>Min Transverse Gradient</td><td colspan="2">0.5% (for drainage)</td></tr>
+      <tr><td>Width</td><td>22.5 m</td><td>C: 15 m; D: 9.9 m; E: 7.5 m</td></tr>
+      <tr><td>Safety Area (shoulder)</td><td colspan="2">Min 7.5 m width to protect from soil erosion</td></tr>
+    </table>
+
+    <h4>Turning Radius of Taxiway</h4>
+    <div class="formula">R = V² / (125f)
+Where: V = velocity (km/h), f = coefficient of friction = 0.13
+
+For subsonic jets: R = 120 m
+For supersonic jets: R = 180 m
+
+Horonjeff's equation: R = 0.388 × W² / (0.5T − S)
+Where: W = wheelbase (m), T = taxiway width (m)
+       S = distance from midpoint of gear to taxiway edge</div>
+
+    <h4>Exit Taxiway</h4>
+    <p>Purpose: <strong>minimize runway occupancy time</strong> by allowing aircraft to exit the runway at speed.</p>
+    <p>Location depends on: air traffic control, exit speed, runway location, number of exits, pilot variability, topographical features, aircraft type, weather conditions.</p>
+
+    <h4>Exit Taxiway Design Principles</h4>
+    <table>
+      <tr><th>Factor</th><th>Details</th></tr>
+      <tr><td>Angle of Turn</td><td>Between 30° and 45°. Smaller angle preferred: shorter curved path, better sight distance, clear visibility</td></tr>
+      <tr><td>Compound Curve</td><td>For high turnoff speeds 65–95 km/h; spiral shape to minimize tire wear</td></tr>
+      <tr><td>Exit Speed</td><td>Most significant factor affecting turning radius</td></tr>
+      <tr><td>Transition Length</td><td>L = f(C, D₂) where C=0.39, D₂ = deflection angle of central curve</td></tr>
+      <tr><td>Occupancy Time</td><td>= Time from threshold to nose gear contact + 3 sec + decel to exit speed + 10 sec to clear runway</td></tr>
+      <tr><td>Shape of Taxiway</td><td>Entrance widened to 30 m with gradual taper back to normal width</td></tr>
+      <tr><td>Stopping Distance</td><td>Deceleration = 1 m/s²</td></tr>
+      <tr><td>Turning Radius</td><td>Same formula as taxiway: R = V²/125f</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 22 VISUAL AIDS -->
+<div class="topic" id="visual-aids">
+  <div class="topic-header">
+    <h3>22 · Visual Aids — Markings &amp; Airport Lighting</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>Importance of Visual Aids</h4>
+    <ul>
+      <li>Aircraft operations continue day and night in all weather conditions</li>
+      <li>From altitude, airfield looks tiny → proper marking essential</li>
+      <li>Pilot must correctly interpret airfield layout for safe landing/takeoff</li>
+    </ul>
+
+    <h4>Airport Markings — 6 Categories</h4>
+    <table>
+      <tr><th>#</th><th>Marking</th><th>Purpose</th></tr>
+      <tr><td>1</td><td><strong>Apron Marking</strong></td><td>Guides pilot during maneuvering; guideline indicates nose gear path</td></tr>
+      <tr><td>2</td><td><strong>Landing Direction Indicator</strong></td><td>Shows the designated landing direction to pilots</td></tr>
+      <tr><td>3</td><td><strong>Runway Marking</strong></td><td>Centreline, edge stripes, touchdown/landing zone, runway numbering (magnetic azimuth), threshold marking</td></tr>
+      <tr><td>4</td><td><strong>Shoulder Marking</strong></td><td>Defines paved shoulder area; not for aircraft use</td></tr>
+      <tr><td>5</td><td><strong>Taxiway Marking</strong></td><td>Centreline, edge marking, taxiway designation, holding position markings</td></tr>
+      <tr><td>6</td><td><strong>Wind Direction Indicator</strong></td><td>Wind sock/cone showing current wind direction</td></tr>
+    </table>
+
+    <h4>Runway Numbering System</h4>
+    <p>Runway numbers represent the <strong>magnetic azimuth (bearing) divided by 10</strong>, rounded to nearest 10°.</p>
+    <p>Example: Runway 09 = magnetic heading of 090° (East). Opposite end = Runway 27 (270° = West). Parallel runways: L (Left), R (Right), C (Centre) added.</p>
+
+    <h4>Airport Lighting Elements</h4>
+    <table>
+      <tr><th>Light Type</th><th>Key Features</th></tr>
+      <tr><td><strong>Airport Beacon</strong></td><td>Strong rotating beam; 6 revolutions/min; alternates WHITE and GREEN light 180° apart; indicates geographical location of airport</td></tr>
+      <tr><td><strong>Approach Lighting</strong></td><td>Two systems: (1) Calvert System, (2) ICAO System. Guides pilots on approach path before visual contact</td></tr>
+      <tr><td><strong>Apron &amp; Hanger Lighting</strong></td><td>Flood-lit areas; projectors illuminate surface; no glare; placed ≥12 m height</td></tr>
+      <tr><td><strong>Boundary Lighting</strong></td><td>Around airport periphery; c/c distance 90 m; height 75 cm; red marker lights for hazardous approaches</td></tr>
+      <tr><td><strong>Landing Direction Indicator Lighting</strong></td><td>Illuminates the T-shaped indicator</td></tr>
+      <tr><td><strong>Wind Direction Indicator Lighting</strong></td><td>Four 200W angle reflectors; placed 1.8 m above wind cone; continuous lighting from all directions; used at night/bad weather</td></tr>
+      <tr><td><strong>Runway Lighting</strong></td><td>Edge lights (white); touchdown zone (white/red); guard against "Black Hole Effect" (optical illusion of no ground)</td></tr>
+      <tr><td><strong>Taxiway Lighting</strong></td><td>Green centreline lights; blue edge lights</td></tr>
+      <tr><td><strong>Threshold Lighting</strong></td><td>Green lights facing approaching aircraft; red lights at opposite end; 4 green lights on each side at small airports; complete line at major airports; major factor in deciding where to land main gear</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 23 ILS -->
+<div class="topic" id="ils">
+  <div class="topic-header">
+    <h3>23 · Instrumental Landing System (ILS) &amp; Air Traffic Control</h3>
+    <span class="topic-num">Basics → Advanced</span>
+  </div>
+  <div class="topic-body">
+    <h4>ILS — Instrumental/Blind Landing System</h4>
+    <p>ILS allows aircraft to land in poor visibility conditions (fog, night, low clouds) using radio signals to guide the aircraft to the runway threshold.</p>
+
+    <h4>Components of ILS</h4>
+    <table>
+      <tr><th>Component</th><th>Position</th><th>Function</th></tr>
+      <tr><td><strong>Glide Slope Antenna</strong></td><td>200–400 m down runway from threshold; 100–200 m to one side of centreline</td><td>Sends radio beam signal in vertical plane at 2–3° from horizontal → defines ideal descent slope for approach</td></tr>
+      <tr><td><strong>Localizer Antenna</strong></td><td>~300 m beyond far end of runway</td><td>Sends vertical radio beam signal → tells pilot if they are left or right of correct alignment (centreline guidance)</td></tr>
+      <tr><td><strong>Middle Marker</strong></td><td>1 km ahead of runway threshold</td><td>Gives AMBER light on cockpit instrument panel; signals aircraft is approaching landing zone</td></tr>
+      <tr><td><strong>Outer Marker</strong></td><td>7 km ahead of runway threshold</td><td>Gives PURPLE light on cockpit instrument panel; signals aircraft has entered final approach segment</td></tr>
+    </table>
+
+    <h4>ILS — How It Works (Mechanism)</h4>
+    <div class="step"><div class="step-num">1</div><div>Aircraft is approaching from the direction of the runway; outer marker gives purple light as aircraft enters final approach at ~7 km out</div></div>
+    <div class="step"><div class="step-num">2</div><div>Aircraft captures the <strong>localizer signal at 13 km</strong> distance — provides left/right centreline guidance</div></div>
+    <div class="step"><div class="step-num">3</div><div>Aircraft captures the <strong>glide slope signal at 600 m</strong> — provides vertical approach angle (2–3°)</div></div>
+    <div class="step"><div class="step-num">4</div><div>Cockpit instrument shows the aircraft's position relative to radio beams; pilot adjusts to centre the needles</div></div>
+    <div class="step"><div class="step-num">5</div><div>Middle marker (1 km out) gives amber light and high pitch tone — pilot prepares for flare/landing</div></div>
+    <div class="step"><div class="step-num">6</div><div>Once aircraft crosses middle marker, pilot transitions from ILS to <strong>Visual Flight Rules (VFR)</strong> — sees runway and completes landing visually</div></div>
+
+    <div class="info-box blue">
+      <strong>Key ILS Numbers</strong>
+      <ul>
+        <li>Glide slope angle: 2–3° from horizontal</li>
+        <li>Glide slope antenna: 200–400 m from threshold, 100–200 m to side</li>
+        <li>Localizer: ~300 m beyond far end of runway</li>
+        <li>Middle marker: 1 km from threshold → AMBER light</li>
+        <li>Outer marker: 7 km from threshold → PURPLE light</li>
+        <li>Localizer captured at: 13 km; Glide slope at: 600 m</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK REVISION TABLE -->
+<div class="topic" style="border-color: var(--accent);">
+  <div class="topic-header" style="background: rgba(240,165,0,0.1); border-bottom-color: var(--accent);">
+    <h3>⚡ Quick Revision — Key Numbers &amp; Formulas</h3>
+    <span class="topic-num">Last Minute</span>
+  </div>
+  <div class="topic-body">
+    <h4>Railway — Critical Values</h4>
+    <table>
+      <tr><th>Parameter</th><th>BG</th><th>MG</th><th>NG</th></tr>
+      <tr><td>Gauge</td><td>1676 mm</td><td>1000 mm</td><td>762/610 mm</td></tr>
+      <tr><td>Max Cant (Ca)</td><td>165 mm</td><td>90 mm</td><td>—</td></tr>
+      <tr><td>Cant Deficiency (Cd)</td><td>75 mm</td><td>50 mm</td><td>—</td></tr>
+      <tr><td>Standard Rail Length</td><td>13 m</td><td>12 m</td><td>12 m</td></tr>
+      <tr><td>Ballast Volume</td><td>1.036 m³/m</td><td>0.710 m³/m</td><td>0.530 m³/m</td></tr>
+      <tr><td>Coning Slope</td><td>1 in 20</td><td>1 in 20</td><td>—</td></tr>
+      <tr><td>Max Creep</td><td colspan="3">150 mm (6 inches)</td></tr>
+    </table>
+
+    <h4>Important Formulas</h4>
+    <div class="formula">Equilibrium Superelevation: e = GV²/(127R) mm
+Turning Radius (Taxiway): R = V²/(125f); f = 0.13
+Ballast CSI: CSI = (S + 10H)/20
+Max Axle Load: = 560 × rail weight/m (kg)
+Contact Stress: F = 0.3 × √(P/R)  kg/mm²
+Runway Elevation Correction: +7% per 300 m rise in elevation (ICAO)
+Runway Temperature Correction: +1% per 1°C rise above standard
+Runway Gradient Correction: +20% per 1% of effective gradient (FAA)</div>
+
+    <h4>Memory Tricks</h4>
+    <div class="two-col">
+      <div class="info-box tip">
+        <strong>Railway Mnemonics</strong>
+        <ul>
+          <li><strong>IMR = Immediate</strong>; REM = Red; OBS = Observe/Yellow</li>
+          <li>Ruling gradient: FLAT land 1/150–1/250; HILLS 1/100–1/150</li>
+          <li>Concrete sleepers = 94.2% (majority) in IR</li>
+          <li>Finance separated from general: <strong>1924</strong></li>
+          <li>Crossings in a Scissors: 4 switches + 6 acute + 2 obtuse</li>
+        </ul>
+      </div>
+      <div class="info-box blue">
+        <strong>Airport Mnemonics</strong>
+        <ul>
+          <li>Outer marker = <strong>7 km</strong> = <strong>Purple</strong></li>
+          <li>Middle marker = <strong>1 km</strong> = <strong>Amber</strong></li>
+          <li>Localizer captured at <strong>13 km</strong></li>
+          <li>Glide slope captured at <strong>600 m</strong></li>
+          <li>Wind coverage minimum: <strong>95%</strong>; busy airports: 98–100%</li>
+          <li>Max cross wind: <strong>25 km/h</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>Prepared from course materials of Dr. Gaurav Sancheti · Manipal University Jaipur</p>
+  <p style="margin-top:8px; color: #444;">Transportation Engineering (Railway &amp; Airport) · End Term Study Guide · All topics covered</p>
+</footer>
+
+</body>
+</html>
